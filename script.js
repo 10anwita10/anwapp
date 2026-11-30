@@ -486,3 +486,99 @@ function setupPrograms(block) {
 }
 
 document.querySelectorAll(".programs[data-source]").forEach(setupPrograms);
+
+// =====================================================================
+// Report cards
+//
+// The PDFs live in the PRIVATE repo below, so they are never published
+// with this site. Clicking a card downloads the file through the GitHub
+// API using the same token as editing, then shows it in a viewer with
+// Download / Open in new tab.
+// =====================================================================
+
+const PRIVATE_REPO = { owner: "10anwita10", repo: "anwapp-private", branch: "main", folder: "report-cards" };
+
+(function setupReportCards() {
+  const cards = document.querySelectorAll(".report-card[data-file]");
+  if (!cards.length) return;
+
+  const viewer = document.getElementById("pdf-viewer");
+  const frame = document.getElementById("pdf-frame");
+  const title = document.getElementById("pdf-viewer-title");
+  const download = document.getElementById("pdf-download");
+  const openTab = document.getElementById("pdf-open");
+  const status = document.getElementById("report-status");
+  const cache = new Map(); // file name -> blob URL, so reopening is instant
+
+  function showStatus(message, kind = "info") {
+    status.textContent = message;
+    status.dataset.kind = kind;
+    status.hidden = !message;
+  }
+
+  async function fetchPdf(file, token) {
+    const url = `https://api.github.com/repos/${PRIVATE_REPO.owner}/${PRIVATE_REPO.repo}/contents/${PRIVATE_REPO.folder}/${file}?ref=${PRIVATE_REPO.branch}`;
+    const res = await fetch(url, {
+      headers: {
+        Accept: "application/vnd.github.raw",
+        Authorization: `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+    });
+    if (!res.ok) return { status: res.status };
+    const blob = new Blob([await res.arrayBuffer()], { type: "application/pdf" });
+    return { status: res.status, url: URL.createObjectURL(blob) };
+  }
+
+  async function open(card) {
+    const { file, title: name, download: downloadName } = card.dataset;
+
+    if (!cache.has(file)) {
+      let token = getToken() || (await askForToken());
+      if (!token) return;
+
+      card.setAttribute("aria-busy", "true");
+      showStatus(`Loading ${name}…`);
+      let result;
+      try {
+        result = await fetchPdf(file, token);
+      } catch {
+        result = { status: 0 };
+      }
+      card.removeAttribute("aria-busy");
+
+      if (result.status === 401) {
+        forgetToken();
+        return showStatus("That GitHub token didn't work (wrong or expired). Click the card again to enter a new one.", "error");
+      }
+      if (result.status === 403 || result.status === 404) {
+        return showStatus("This token can't read the private report cards. On GitHub, edit the token and add anwapp-private under Repository access (Contents: Read).", "error");
+      }
+      if (!result.url) {
+        return showStatus("Couldn't load the report card. Check your internet connection and try again.", "error");
+      }
+      cache.set(file, result.url);
+      showStatus("");
+    }
+
+    const blobUrl = cache.get(file);
+    title.textContent = name;
+    frame.src = blobUrl;
+    download.href = blobUrl;
+    download.download = downloadName;
+    openTab.href = blobUrl;
+    viewer.showModal();
+  }
+
+  cards.forEach((card) => card.addEventListener("click", () => open(card)));
+
+  function close() {
+    viewer.close();
+  }
+  document.getElementById("pdf-close").addEventListener("click", close);
+  // Clicking the dark area outside the viewer closes it
+  viewer.addEventListener("click", (e) => {
+    if (e.target === viewer) close();
+  });
+  viewer.addEventListener("close", () => frame.removeAttribute("src"));
+})();

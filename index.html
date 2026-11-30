@@ -5,25 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Journey</title>
   <meta name="description" content="My middle and high school journey: classes, activities, and summer programs, year by year.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <p class="eyebrow">Middle &amp; High School</p>
       <h1 class="site-title">My Journey</h1>
-      <p class="site-subtitle">Classes, activities, and summer programs, year by year.</p>
+      <p class="site-subtitle">Report cards, classes, activities, and summer programs, year by year.</p>
     </div>
   </header>
 
   <nav class="tabs-wrap" aria-label="Years">
     <div class="container">
       <div class="tabs" role="tablist">
-        <button class="tab" role="tab" id="tab-grade-7" aria-controls="grade-7" aria-selected="true">
-          <span class="tab-kind">Grade</span><span class="tab-label">7th Grade</span>
-        </button>
-        <button class="tab" role="tab" id="tab-grade-8" aria-controls="grade-8" aria-selected="false" tabindex="-1">
-          <span class="tab-kind">Grade</span><span class="tab-label">8th Grade</span>
+        <button class="tab tab--records" role="tab" id="tab-report-cards" aria-controls="report-cards" aria-selected="true">
+          <span class="tab-kind">Records</span><span class="tab-label">All Report Cards</span>
         </button>
         <button class="tab" role="tab" id="tab-grade-9" aria-controls="grade-9" aria-selected="false" tabindex="-1">
           <span class="tab-kind">Grade</span><span class="tab-label">9th Grade</span>
@@ -46,34 +43,42 @@
 
   <main class="container">
 
-    <!-- ===================== 7th GRADE ===================== -->
-    <section class="panel" role="tabpanel" id="grade-7" aria-labelledby="tab-grade-7">
+    <!-- ===================== ALL REPORT CARDS ===================== -->
+    <!-- The PDFs live in the PRIVATE repo 10anwita10/anwapp-private and are
+         loaded with the viewer's GitHub token. Nothing personal is in this file. -->
+    <section class="panel panel--records" role="tabpanel" id="report-cards" aria-labelledby="tab-report-cards">
       <div class="panel-head">
-        <h2>7th Grade</h2>
-        <p class="panel-meta">School year 2024–25</p>
+        <h2>All Report Cards</h2>
+        <p class="panel-meta">5th – 8th grade</p>
       </div>
-      <div class="grid">
-        <article class="block"><h3>Classes</h3><p class="empty">Content coming soon.</p></article>
-        <article class="block"><h3>Activities &amp; Clubs</h3><p class="empty">Content coming soon.</p></article>
-        <article class="block"><h3>Awards &amp; Achievements</h3><p class="empty">Content coming soon.</p></article>
-        <article class="block"><h3>Projects</h3><p class="empty">Content coming soon.</p></article>
-        <article class="block block--wide"><h3>Highlights &amp; Reflections</h3><p class="empty">Content coming soon.</p></article>
+      <p class="note private-note"><span aria-hidden="true">🔒</span> Private — report cards open only with your GitHub token.</p>
+      <div class="report-grid">
+        <button type="button" class="report-card" data-file="grade-5-report-card.pdf" data-title="5th Grade Report Card" data-download="Grade-5-Report-Card.pdf">
+          <span class="rc-grade">5th</span>
+          <span class="rc-label">Grade</span>
+          <span class="rc-meta">2022–23 school year · 7 pages</span>
+          <span class="rc-action">View report card →</span>
+        </button>
+        <button type="button" class="report-card" data-file="grade-6-report-card.pdf" data-title="6th Grade Report Card" data-download="Grade-6-Report-Card.pdf">
+          <span class="rc-grade">6th</span>
+          <span class="rc-label">Grade</span>
+          <span class="rc-meta">2023–24 school year · 9 pages</span>
+          <span class="rc-action">View report card →</span>
+        </button>
+        <button type="button" class="report-card" data-file="grade-7-report-card.pdf" data-title="7th Grade Report Card" data-download="Grade-7-Report-Card.pdf">
+          <span class="rc-grade">7th</span>
+          <span class="rc-label">Grade</span>
+          <span class="rc-meta">2024–25 school year · 7 pages</span>
+          <span class="rc-action">View report card →</span>
+        </button>
+        <button type="button" class="report-card" data-file="grade-8-report-card.pdf" data-title="8th Grade Report Card" data-download="Grade-8-Report-Card.pdf">
+          <span class="rc-grade">8th</span>
+          <span class="rc-label">Grade</span>
+          <span class="rc-meta">2025–26 school year · 4 pages</span>
+          <span class="rc-action">View report card →</span>
+        </button>
       </div>
-    </section>
-
-    <!-- ===================== 8th GRADE ===================== -->
-    <section class="panel" role="tabpanel" id="grade-8" aria-labelledby="tab-grade-8" hidden>
-      <div class="panel-head">
-        <h2>8th Grade</h2>
-        <p class="panel-meta">School year 2025–26</p>
-      </div>
-      <div class="grid">
-        <article class="block"><h3>Classes</h3><p class="empty">Content coming soon.</p></article>
-        <article class="block"><h3>Activities &amp; Clubs</h3><p class="empty">Content coming soon.</p></article>
-        <article class="block"><h3>Awards &amp; Achievements</h3><p class="empty">Content coming soon.</p></article>
-        <article class="block"><h3>Projects</h3><p class="empty">Content coming soon.</p></article>
-        <article class="block block--wide"><h3>Highlights &amp; Reflections</h3><p class="empty">Content coming soon.</p></article>
-      </div>
+      <p class="save-status" id="report-status" role="status" aria-live="polite" hidden></p>
     </section>
 
     <!-- ===================== 9th GRADE ===================== -->
@@ -505,13 +510,25 @@
     </div>
   </footer>
 
+  <dialog class="pdf-viewer" id="pdf-viewer" aria-labelledby="pdf-viewer-title">
+    <div class="pdf-viewer-bar">
+      <h2 id="pdf-viewer-title">Report card</h2>
+      <div class="edit-actions">
+        <a class="btn" id="pdf-open" target="_blank" rel="noopener">Open in new tab</a>
+        <a class="btn btn--primary btn--records" id="pdf-download">Download</a>
+        <button type="button" class="btn btn--ghost" id="pdf-close">Close</button>
+      </div>
+    </div>
+    <iframe id="pdf-frame" title="Report card preview"></iframe>
+  </dialog>
+
   <dialog class="token-dialog" id="token-dialog">
     <form method="dialog">
-      <h2>Sign in to edit</h2>
-      <p>Saving writes to the <strong>10anwita10/anwapp</strong> repository on GitHub, so you need a GitHub token that can write to it.</p>
+      <h2>Sign in with your GitHub token</h2>
+      <p>Saving edits and viewing private files (like report cards) need your GitHub token for the <strong>anwapp</strong> and <strong>anwapp-private</strong> repositories.</p>
       <ol>
         <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
-        <li>Repository access: <em>Only select repositories</em> → <code>anwapp</code>.</li>
+        <li>Repository access: <em>Only select repositories</em> → <code>anwapp</code> and <code>anwapp-private</code>.</li>
         <li>Permissions → Repository → <em>Contents</em>: <strong>Read and write</strong>.</li>
         <li>Generate, copy, and paste it below.</li>
       </ol>
@@ -530,6 +547,6 @@
     </form>
   </dialog>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

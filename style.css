@@ -8,6 +8,8 @@
   --grade-soft: #e3f0ee;
   --summer: #b5651d;       /* amber: summer-app tabs */
   --summer-soft: #f8ebdc;
+  --records: #5b4fa8;      /* violet: report cards */
+  --records-soft: #ece9f7;
   --max: 1400px;
   --radius: 12px;
   --shadow: 0 1px 2px rgba(28, 27, 25, 0.05), 0 4px 16px rgba(28, 27, 25, 0.04);
@@ -24,6 +26,8 @@
     --grade-soft: #1d302e;
     --summer: #e8a35e;
     --summer-soft: #35281a;
+    --records: #a99cf0;
+    --records-soft: #26223d;
     --shadow: none;
   }
 }
@@ -115,6 +119,7 @@ a { color: var(--grade); }
   transition: color 0.15s, background-color 0.15s, border-color 0.15s;
 }
 .tab--summer { --c: var(--summer); }
+.tab--records { --c: var(--records); }
 
 .tab-kind {
   font-size: 0.68rem;
@@ -141,7 +146,8 @@ a { color: var(--grade); }
 }
 
 /* ---------- Panels ---------- */
-main { padding: 2rem 1.25rem 4rem; }
+/* main also has .container, whose side padding would otherwise override this */
+main.container { padding-top: 2rem; padding-bottom: 4rem; }
 
 .panel { animation: fade 0.2s ease; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -672,3 +678,101 @@ input.cell-input { font-weight: 600; }
   .tab { flex: 0 0 auto; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- All Report Cards ---------- */
+.panel--records .panel-meta { background: var(--records-soft); color: var(--records); }
+.private-note { margin: 0 0 1.25rem; }
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.report-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  padding: 1.4rem 1.4rem 1.2rem;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--records);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.report-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--records);
+  box-shadow: 0 6px 24px rgba(28, 27, 25, 0.08);
+}
+.report-card:focus-visible { outline: 2px solid var(--records); outline-offset: 3px; }
+.report-card[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+
+.rc-grade {
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--records);
+}
+.rc-label { font-weight: 600; font-size: 1.05rem; margin-bottom: 0.4rem; }
+.rc-meta { font-size: 0.85rem; color: var(--muted); }
+.rc-action {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--records);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report-card { transition: none; }
+  .report-card:hover { transform: none; }
+}
+
+/* PDF viewer */
+.pdf-viewer {
+  width: min(1100px, calc(100% - 2rem));
+  height: calc(100vh - 2rem);
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  overflow: hidden;
+}
+.pdf-viewer[open] { display: flex; flex-direction: column; }
+.pdf-viewer::backdrop { background: rgba(0, 0, 0, 0.55); }
+
+.pdf-viewer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.pdf-viewer-bar h2 {
+  margin: 0;
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+}
+.pdf-viewer iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #525659;
+}
+
+a.btn { display: inline-block; text-decoration: none; }
+.btn--records { background: var(--records); border-color: var(--records); color: #fff; }
+.btn--records:hover { background: var(--records); filter: brightness(1.08); }
