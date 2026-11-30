@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Journey</title>
   <meta name="description" content="My middle and high school journey: classes, activities, and summer programs, year by year.">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header class="site-header">
@@ -20,7 +20,7 @@
     <div class="container">
       <div class="tabs" role="tablist">
         <button class="tab tab--records" role="tab" id="tab-report-cards" aria-controls="report-cards" aria-selected="true">
-          <span class="tab-kind">Records</span><span class="tab-label">All Report Cards</span>
+          <span class="tab-kind">Records</span><span class="tab-label">Records &amp; Achievements</span>
         </button>
         <button class="tab" role="tab" id="tab-grade-9" aria-controls="grade-9" aria-selected="false" tabindex="-1">
           <span class="tab-kind">Grade</span><span class="tab-label">9th Grade</span>
@@ -43,42 +43,138 @@
 
   <main class="container">
 
-    <!-- ===================== ALL REPORT CARDS ===================== -->
-    <!-- The PDFs live in the PRIVATE repo 10anwita10/anwapp-private and are
+    <!-- ===================== RECORDS & ACHIEVEMENTS ===================== -->
+    <!-- Report card PDFs live in the PRIVATE repo 10anwita10/anwapp-private and are
          loaded with the viewer's GitHub token. Nothing personal is in this file. -->
     <section class="panel panel--records" role="tabpanel" id="report-cards" aria-labelledby="tab-report-cards">
       <div class="panel-head">
-        <h2>All Report Cards</h2>
-        <p class="panel-meta">5th – 8th grade</p>
+        <h2>Records &amp; Achievements</h2>
+        <p class="panel-meta">Report cards, competitions, and more</p>
       </div>
-      <p class="note private-note"><span aria-hidden="true">🔒</span> Private — report cards open only with your GitHub token.</p>
-      <div class="report-grid">
-        <button type="button" class="report-card" data-file="grade-5-report-card.pdf" data-title="5th Grade Report Card" data-download="Grade-5-Report-Card.pdf">
-          <span class="rc-grade">5th</span>
-          <span class="rc-label">Grade</span>
-          <span class="rc-meta">2022–23 school year · 7 pages</span>
-          <span class="rc-action">View report card →</span>
-        </button>
-        <button type="button" class="report-card" data-file="grade-6-report-card.pdf" data-title="6th Grade Report Card" data-download="Grade-6-Report-Card.pdf">
-          <span class="rc-grade">6th</span>
-          <span class="rc-label">Grade</span>
-          <span class="rc-meta">2023–24 school year · 9 pages</span>
-          <span class="rc-action">View report card →</span>
-        </button>
-        <button type="button" class="report-card" data-file="grade-7-report-card.pdf" data-title="7th Grade Report Card" data-download="Grade-7-Report-Card.pdf">
-          <span class="rc-grade">7th</span>
-          <span class="rc-label">Grade</span>
-          <span class="rc-meta">2024–25 school year · 7 pages</span>
-          <span class="rc-action">View report card →</span>
-        </button>
-        <button type="button" class="report-card" data-file="grade-8-report-card.pdf" data-title="8th Grade Report Card" data-download="Grade-8-Report-Card.pdf">
-          <span class="rc-grade">8th</span>
-          <span class="rc-label">Grade</span>
-          <span class="rc-meta">2025–26 school year · 4 pages</span>
-          <span class="rc-action">View report card →</span>
-        </button>
-      </div>
-      <p class="save-status" id="report-status" role="status" aria-live="polite" hidden></p>
+
+      <!-- Section 1: All Report Cards -->
+      <section class="section-block" aria-labelledby="rec-report-cards">
+        <div class="section-title">
+          <span class="section-num">01</span>
+          <h3 id="rec-report-cards">All Report Cards</h3>
+          <span class="count">5th – 8th grade</span>
+        </div>
+        <p class="note private-note"><span aria-hidden="true">🔒</span> Private — report cards open only with your GitHub token.</p>
+        <div class="report-grid">
+          <button type="button" class="report-card" data-file="grade-5-report-card.pdf" data-title="5th Grade Report Card" data-download="Grade-5-Report-Card.pdf">
+            <span class="rc-grade">5th</span>
+            <span class="rc-label">Grade</span>
+            <span class="rc-meta">2022–23 school year · 7 pages</span>
+            <span class="rc-action">View report card →</span>
+          </button>
+          <button type="button" class="report-card" data-file="grade-6-report-card.pdf" data-title="6th Grade Report Card" data-download="Grade-6-Report-Card.pdf">
+            <span class="rc-grade">6th</span>
+            <span class="rc-label">Grade</span>
+            <span class="rc-meta">2023–24 school year · 9 pages</span>
+            <span class="rc-action">View report card →</span>
+          </button>
+          <button type="button" class="report-card" data-file="grade-7-report-card.pdf" data-title="7th Grade Report Card" data-download="Grade-7-Report-Card.pdf">
+            <span class="rc-grade">7th</span>
+            <span class="rc-label">Grade</span>
+            <span class="rc-meta">2024–25 school year · 7 pages</span>
+            <span class="rc-action">View report card →</span>
+          </button>
+          <button type="button" class="report-card" data-file="grade-8-report-card.pdf" data-title="8th Grade Report Card" data-download="Grade-8-Report-Card.pdf">
+            <span class="rc-grade">8th</span>
+            <span class="rc-label">Grade</span>
+            <span class="rc-meta">2025–26 school year · 4 pages</span>
+            <span class="rc-action">View report card →</span>
+          </button>
+        </div>
+        <p class="save-status" id="report-status" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <!-- Section 2: Math Competitions -->
+      <section class="section-block" aria-labelledby="rec-math">
+        <div class="section-title">
+          <span class="section-num">02</span>
+          <h3 id="rec-math">Math Competitions</h3>
+          <span class="count">5</span>
+        </div>
+        <div class="award-grid">
+            <button type="button" class="award-card" data-folder="awards" data-file="math-noetic-grade5-2023.png" data-title="Noetic Learning Math Contest" data-download="Noetic-Math-Honor-Roll-Grade-5-2023.png">
+              <span class="award-title">Noetic Learning Math Contest</span>
+              <span class="award-result">National Honor Roll</span>
+              <span class="award-meta">5th grade · Spring 2023</span>
+              <span class="rc-action">View certificate →</span>
+            </button>
+            <button type="button" class="award-card" data-folder="awards" data-file="math-pi-euler-2023.png" data-title="Pi Math Contest" data-download="Pi-Math-Contest-Euler-2023.png">
+              <span class="award-title">Pi Math Contest</span>
+              <span class="award-result">Honor Roll — Superior Performance (Euler 2023)</span>
+              <span class="award-meta">5th grade · 2023</span>
+              <span class="rc-action">View certificate →</span>
+            </button>
+            <button type="button" class="award-card" data-folder="awards" data-file="math-competitions-grade6-2024.pdf" data-title="6th Grade Math Competition Awards" data-download="Math-Competition-Awards-Grade-6-2024.pdf">
+              <span class="award-title">6th Grade Math Competition Awards</span>
+              <span class="award-result">Four certificates</span>
+              <ul class="award-detail"><li>Math Olympiads (MOEMS) — Participation</li><li>Noetic Math Contest — National Honor Roll</li><li>Noetic Math Contest — Mathlete</li><li>YoungWonks California Coding Challenge — Finalist</li></ul>
+              <span class="award-meta">6th grade · 2023–24 · 4 pages</span>
+              <span class="rc-action">View certificates →</span>
+            </button>
+            <button type="button" class="award-card" data-folder="awards" data-file="math-league-grade6-2024.png" data-title="California Math League" data-download="CA-Math-League-Grade-6-2024.png">
+              <span class="award-title">California Math League</span>
+              <span class="award-result">Certificate of Merit — 3rd place in school</span>
+              <span class="award-meta">6th grade · April 2024</span>
+              <span class="rc-action">View certificate →</span>
+            </button>
+            <button type="button" class="award-card" data-folder="awards" data-file="math-amc8-2026.pdf" data-title="AMC 8" data-download="AMC-8-2026-Score-Report.pdf">
+              <span class="award-title">AMC 8</span>
+              <span class="award-result">Score: 20 / 25</span>
+              <span class="award-meta">8th grade · January 2026</span>
+              <span class="rc-action">View score report →</span>
+            </button>
+        </div>
+      </section>
+
+      <!-- Section 3: Science Fair Competitions -->
+      <section class="section-block" aria-labelledby="rec-science">
+        <div class="section-title">
+          <span class="section-num">03</span>
+          <h3 id="rec-science">Science Fair Competitions</h3>
+        </div>
+        <div class="block empty-block">
+          <p class="empty">No science fair competitions added yet.</p>
+        </div>
+      </section>
+
+      <!-- Section 4: Coding Competitions -->
+      <section class="section-block" aria-labelledby="rec-coding">
+        <div class="section-title">
+          <span class="section-num">04</span>
+          <h3 id="rec-coding">Coding Competitions</h3>
+        </div>
+        <div class="block empty-block">
+          <p class="empty">No coding competitions added yet.</p>
+        </div>
+      </section>
+
+      <!-- Section 5: Others -->
+      <section class="section-block" aria-labelledby="rec-others">
+        <div class="section-title">
+          <span class="section-num">05</span>
+          <h3 id="rec-others">Others</h3>
+          <span class="count">2</span>
+        </div>
+        <div class="award-grid">
+            <button type="button" class="award-card" data-folder="awards" data-file="others-character-counts-2023.jpg" data-title="Character Counts Award" data-download="Character-Counts-Award-2023.jpg">
+              <span class="award-title">Character Counts Award</span>
+              <span class="award-result">Responsibility</span>
+              <span class="award-meta">5th grade · April 2023</span>
+              <span class="rc-action">View certificate →</span>
+            </button>
+            <button type="button" class="award-card" data-folder="awards" data-file="others-cty-high-honors-2026.png" data-title="Johns Hopkins CTY" data-download="Johns-Hopkins-CTY-High-Honors-2026.png">
+              <span class="award-title">Johns Hopkins CTY</span>
+              <span class="award-result">High Honors — 2026 testing period</span>
+              <span class="award-meta">8th grade · 2026</span>
+              <span class="rc-action">View certificate →</span>
+            </button>
+        </div>
+      </section>
     </section>
 
     <!-- ===================== 9th GRADE ===================== -->
@@ -622,7 +718,8 @@
         <button type="button" class="btn btn--ghost" id="pdf-close">Close</button>
       </div>
     </div>
-    <iframe id="pdf-frame" title="Report card preview"></iframe>
+    <iframe id="pdf-frame" title="File preview"></iframe>
+    <img id="pdf-image" alt="" hidden>
   </dialog>
 
   <dialog class="token-dialog" id="token-dialog">
@@ -650,6 +747,6 @@
     </form>
   </dialog>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

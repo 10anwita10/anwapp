@@ -496,14 +496,18 @@ document.querySelectorAll(".programs[data-source]").forEach(setupPrograms);
 // Download / Open in new tab.
 // =====================================================================
 
-const PRIVATE_REPO = { owner: "10anwita10", repo: "anwapp-private", branch: "main", folder: "report-cards" };
+const PRIVATE_REPO = { owner: "10anwita10", repo: "anwapp-private", branch: "main" };
+const MIME = { pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg" };
 
 (function setupReportCards() {
-  const cards = document.querySelectorAll(".report-card[data-file]");
+  // Report cards and award certificates both open in the same viewer.
+  // data-folder picks the folder in the private repo (default: report-cards).
+  const cards = document.querySelectorAll(".report-card[data-file], .award-card[data-file]");
   if (!cards.length) return;
 
   const viewer = document.getElementById("pdf-viewer");
   const frame = document.getElementById("pdf-frame");
+  const image = document.getElementById("pdf-image");
   const title = document.getElementById("pdf-viewer-title");
   const download = document.getElementById("pdf-download");
   const openTab = document.getElementById("pdf-open");
@@ -516,8 +520,8 @@ const PRIVATE_REPO = { owner: "10anwita10", repo: "anwapp-private", branch: "mai
     status.hidden = !message;
   }
 
-  async function fetchPdf(file, token) {
-    const url = `https://api.github.com/repos/${PRIVATE_REPO.owner}/${PRIVATE_REPO.repo}/contents/${PRIVATE_REPO.folder}/${file}?ref=${PRIVATE_REPO.branch}`;
+  async function fetchFile(path, token) {
+    const url = `https://api.github.com/repos/${PRIVATE_REPO.owner}/${PRIVATE_REPO.repo}/contents/${path}?ref=${PRIVATE_REPO.branch}`;
     const res = await fetch(url, {
       headers: {
         Accept: "application/vnd.github.raw",
@@ -526,14 +530,17 @@ const PRIVATE_REPO = { owner: "10anwita10", repo: "anwapp-private", branch: "mai
       },
     });
     if (!res.ok) return { status: res.status };
-    const blob = new Blob([await res.arrayBuffer()], { type: "application/pdf" });
+    const ext = path.split(".").pop().toLowerCase();
+    const blob = new Blob([await res.arrayBuffer()], { type: MIME[ext] || "application/octet-stream" });
     return { status: res.status, url: URL.createObjectURL(blob) };
   }
 
   async function open(card) {
     const { file, title: name, download: downloadName } = card.dataset;
+    const path = `${card.dataset.folder || "report-cards"}/${file}`;
+    const isPdf = file.toLowerCase().endsWith(".pdf");
 
-    if (!cache.has(file)) {
+    if (!cache.has(path)) {
       let token = getToken() || (await askForToken());
       if (!token) return;
 
@@ -541,7 +548,7 @@ const PRIVATE_REPO = { owner: "10anwita10", repo: "anwapp-private", branch: "mai
       showStatus(`Loading ${name}…`);
       let result;
       try {
-        result = await fetchPdf(file, token);
+        result = await fetchFile(path, token);
       } catch {
         result = { status: 0 };
       }
@@ -552,18 +559,25 @@ const PRIVATE_REPO = { owner: "10anwita10", repo: "anwapp-private", branch: "mai
         return showStatus("That GitHub token didn't work (wrong or expired). Click the card again to enter a new one.", "error");
       }
       if (result.status === 403 || result.status === 404) {
-        return showStatus("This token can't read the private report cards. On GitHub, edit the token and add anwapp-private under Repository access (Contents: Read).", "error");
+        return showStatus("This token can't read your private files. On GitHub, edit the token and add anwapp-private under Repository access (Contents: Read).", "error");
       }
       if (!result.url) {
-        return showStatus("Couldn't load the report card. Check your internet connection and try again.", "error");
+        return showStatus("Couldn't load that file. Check your internet connection and try again.", "error");
       }
-      cache.set(file, result.url);
+      cache.set(path, result.url);
       showStatus("");
     }
 
-    const blobUrl = cache.get(file);
+    const blobUrl = cache.get(path);
     title.textContent = name;
-    frame.src = blobUrl;
+    // PDFs show in the browser's PDF viewer; certificates that are photos show as an image
+    frame.hidden = !isPdf;
+    image.hidden = isPdf;
+    if (isPdf) frame.src = blobUrl;
+    else {
+      image.src = blobUrl;
+      image.alt = name;
+    }
     download.href = blobUrl;
     download.download = downloadName;
     openTab.href = blobUrl;
@@ -580,5 +594,8 @@ const PRIVATE_REPO = { owner: "10anwita10", repo: "anwapp-private", branch: "mai
   viewer.addEventListener("click", (e) => {
     if (e.target === viewer) close();
   });
-  viewer.addEventListener("close", () => frame.removeAttribute("src"));
+  viewer.addEventListener("close", () => {
+    frame.removeAttribute("src");
+    image.removeAttribute("src");
+  });
 })();

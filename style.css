@@ -877,3 +877,77 @@ a.btn { display: inline-block; text-decoration: none; }
 }
 .activity h4 { margin: 0 0 0.35rem; font-size: 1rem; line-height: 1.35; }
 .activity .empty { margin-top: 0.5rem; font-size: 0.85rem; }
+
+/* Records tab: numbered sections use the violet records colour */
+.panel--records .section-num { color: var(--records); background: var(--records-soft); }
+.panel--records .section-title .count { background: var(--records-soft); color: var(--records); }
+.panel--records .private-note { margin: -0.25rem 0 1rem; }
+.empty-block { padding: 1rem 1.25rem; }
+
+/* ---------- Coloured section titles ----------
+   Each tab's section and box titles use that tab's colour:
+   teal for grade tabs, amber for summer tabs, violet for Records. */
+.panel { --accent: var(--grade); }
+.panel--summer { --accent: var(--summer); }
+.panel--records { --accent: var(--records); }
+
+.section-title h3,
+.block h3,
+.col-title { color: var(--accent); }
+.section-title { border-bottom-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+
+/* ---------- Award certificates (Records tab) ---------- */
+.award-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.award-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 1.2rem 1.3rem 1.1rem;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--records);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.award-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--records);
+  box-shadow: 0 6px 24px rgba(28, 27, 25, 0.08);
+}
+.award-card:focus-visible { outline: 2px solid var(--records); outline-offset: 3px; }
+.award-card[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+.award-title { font-weight: 700; font-size: 1.02rem; line-height: 1.3; }
+.award-result { font-size: 0.92rem; font-weight: 600; color: var(--records); }
+.award-detail {
+  margin: 0.35rem 0 0.15rem;
+  padding-left: 1.05rem;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.award-detail li + li { margin-top: 0.15rem; }
+.award-meta { font-size: 0.83rem; color: var(--muted); margin-top: 0.2rem; }
+.award-card .rc-action { margin-top: auto; padding-top: 0.75rem; }
+@media (prefers-reduced-motion: reduce) {
+  .award-card { transition: none; }
+  .award-card:hover { transform: none; }
+}
+
+/* Viewer: certificates that are photos */
+.pdf-viewer img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  background: #525659;
+  padding: 1rem;
+}
