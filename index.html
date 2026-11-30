@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Site</title>
+  <meta name="description" content="A short description of this site.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#">My Site</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav>
+        <ul id="nav-links" class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#info">Info</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Welcome to My Site</h1>
+        <p>A one-line summary of what this site is about.</p>
+        <a class="button" href="#info">Learn more</a>
+      </div>
+    </section>
+
+    <section id="about" class="container section">
+      <h2>About</h2>
+      <p>Write a few sentences here about who you are or what this site covers.</p>
+    </section>
+
+    <section id="info" class="container section">
+      <h2>Information</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Topic one</h3>
+          <p>Details about the first topic.</p>
+        </article>
+        <article class="card">
+          <h3>Topic two</h3>
+          <p>Details about the second topic.</p>
+        </article>
+        <article class="card">
+          <h3>Topic three</h3>
+          <p>Details about the third topic.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="container section">
+      <h2>FAQ</h2>
+      <details>
+        <summary>What is this site for?</summary>
+        <p>Answer goes here.</p>
+      </details>
+      <details>
+        <summary>How can I get involved?</summary>
+        <p>Answer goes here.</p>
+      </details>
+    </section>
+
+    <section id="contact" class="container section">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> My Site</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
