@@ -2,7 +2,8 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // ---------- Tabs ----------
-const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+// Only the main year tabs; sub-tabs inside a panel are handled separately below
+const tabs = Array.from(document.querySelectorAll('.tabs [role="tab"]'));
 const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
 
 function selectTab(tab, { focus = false, updateHash = true } = {}) {
@@ -20,7 +21,7 @@ function selectTab(tab, { focus = false, updateHash = true } = {}) {
 tabs.forEach((tab) => tab.addEventListener("click", () => selectTab(tab)));
 
 // Arrow keys / Home / End move between tabs
-document.querySelector('[role="tablist"]').addEventListener("keydown", (e) => {
+document.querySelector('.tabs[role="tablist"]').addEventListener("keydown", (e) => {
   const i = tabs.indexOf(document.activeElement);
   if (i < 0) return;
   let next = null;
@@ -34,11 +35,44 @@ document.querySelector('[role="tablist"]').addEventListener("keydown", (e) => {
   }
 });
 
-// Open the tab named in the URL (e.g. #summer-2027), so each tab has its own link
+// ---------- Sub-tabs inside a panel (e.g. Main List / Additional List) ----------
+function selectSubtab(subtab, { focus = false, updateHash = true } = {}) {
+  const group = Array.from(subtab.parentElement.querySelectorAll('[role="tab"]'));
+  group.forEach((t) => {
+    const on = t === subtab;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  if (focus) subtab.focus();
+  if (updateHash) history.replaceState(null, "", "#" + subtab.getAttribute("aria-controls"));
+}
+
+document.querySelectorAll(".subtabs").forEach((list) => {
+  const group = Array.from(list.querySelectorAll('[role="tab"]'));
+  group.forEach((t) => t.addEventListener("click", () => selectSubtab(t)));
+  list.addEventListener("keydown", (e) => {
+    const i = group.indexOf(document.activeElement);
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (i < 0 || !step) return;
+    e.preventDefault();
+    selectSubtab(group[(i + step + group.length) % group.length], { focus: true });
+  });
+});
+
+// Open the tab named in the URL (e.g. #summer-2027, or a sub-list like
+// #summer-2027-additional), so every tab and list has its own link
 function fromHash() {
   const id = location.hash.slice(1);
   const tab = tabs.find((t) => t.getAttribute("aria-controls") === id);
-  if (tab) selectTab(tab, { updateHash: false });
+  if (tab) return selectTab(tab, { updateHash: false });
+
+  const subtab = document.querySelector(`.subtabs [aria-controls="${CSS.escape(id)}"]`);
+  if (subtab) {
+    const panel = subtab.closest('[role="tabpanel"]');
+    selectTab(tabs.find((t) => t.getAttribute("aria-controls") === panel.id), { updateHash: false });
+    selectSubtab(subtab, { updateHash: false });
+  }
 }
 window.addEventListener("hashchange", fromHash);
 fromHash();
@@ -235,6 +269,10 @@ function setupPrograms(block) {
     filterCount.textContent = filtering ? `Showing ${shown} of ${programs.length}` : `Showing all ${programs.length}`;
     resetBtn.hidden = !filtering;
     countBadge.textContent = programs.length;
+    // Keep the "Main List" sub-tab's count in step with the data
+    const subpanel = block.closest(".subpanel");
+    const subCount = subpanel && document.querySelector(`[aria-controls="${subpanel.id}"] [data-count]`);
+    if (subCount) subCount.textContent = programs.length;
     form.querySelectorAll("select").forEach((s) => s.classList.toggle("active", s.value !== ""));
   }
 

@@ -97,80 +97,336 @@
         <h2>2027 Summer Apps</h2>
         <p class="panel-meta">Programs for the summer after 9th grade</p>
       </div>
-      <div class="block block--wide programs" data-source="data/summer-2027.json">
-        <div class="block-head">
-          <h3>Programs <span class="count" data-count></span></h3>
-          <div class="head-actions">
-            <button type="button" class="btn btn--icon" data-action="add" aria-label="Add a new program" title="Add a new program">+</button>
-            <button type="button" class="btn" data-action="edit">Edit</button>
+      <div class="subtabs" role="tablist" aria-label="2027 lists">
+        <button class="subtab" role="tab" id="subtab-summer-2027-main" aria-controls="summer-2027-main" aria-selected="true">Main List <span class="subtab-count" data-count></span></button>
+        <button class="subtab" role="tab" id="subtab-summer-2027-additional" aria-controls="summer-2027-additional" aria-selected="false" tabindex="-1">Additional List <span class="subtab-count">37</span></button>
+      </div>
+      <div class="subpanel" role="tabpanel" id="summer-2027-main" aria-labelledby="subtab-summer-2027-main">
+        <div class="block block--wide programs" data-source="data/summer-2027.json">
+          <div class="block-head">
+            <h3>Programs <span class="count" data-count></span></h3>
+            <div class="head-actions">
+              <button type="button" class="btn btn--icon" data-action="add" aria-label="Add a new program" title="Add a new program">+</button>
+              <button type="button" class="btn" data-action="edit">Edit</button>
+            </div>
+          </div>
+          <p class="note">Not in any order or ranking.</p>
+
+          <div class="edit-bar" hidden>
+            <p class="edit-hint">Editing. Saving updates the file on GitHub; the live site shows changes about a minute later.</p>
+            <div class="edit-actions">
+              <button type="button" class="btn" data-action="add">+ Add program</button>
+              <button type="button" class="btn btn--ghost" data-action="forget" title="Remove the saved GitHub token from this browser">Forget token</button>
+              <button type="button" class="btn btn--ghost" data-action="cancel">Cancel</button>
+              <button type="button" class="btn btn--primary" data-action="save">Save changes</button>
+            </div>
+          </div>
+          <p class="save-status" role="status" aria-live="polite" hidden></p>
+
+          <form class="filters" role="search" aria-label="Filter programs">
+            <label class="filter filter--search">
+              <span>Search</span>
+              <input type="search" name="q" placeholder="Program, topic, place…" autocomplete="off">
+            </label>
+            <label class="filter">
+              <span>Format</span>
+              <select name="format">
+                <option value="">Any</option>
+                <option value="in-person">In-person</option>
+                <option value="virtual">Virtual</option>
+                <option value="residential">Residential</option>
+              </select>
+            </label>
+            <label class="filter">
+              <span>Cost</span>
+              <select name="cost">
+                <option value="">Any</option>
+                <option value="0-3500">Up to $3,500</option>
+                <option value="3501-5000">$3,501 – $5,000</option>
+                <option value="5001-">Over $5,000</option>
+                <option value="tbd">Amount TBD</option>
+              </select>
+            </label>
+            <label class="filter">
+              <span>Apps close</span>
+              <select name="close">
+                <option value="">Any</option>
+              </select>
+            </label>
+            <label class="filter">
+              <span>Host</span>
+              <select name="host">
+                <option value="">Any</option>
+                <option value="stanford">Stanford</option>
+                <option value="other">Other universities</option>
+              </select>
+            </label>
+            <div class="filter-status">
+              <output class="filter-count" aria-live="polite"></output>
+              <button type="reset" class="filter-reset" hidden>Clear filters</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table class="apps apps--programs">
+              <thead>
+                <tr><th>Program</th><th>Apps open</th><th>Apps close</th><th>Program dates</th><th>Cost</th><th>Location</th></tr>
+              </thead>
+              <tbody>
+                <tr class="empty-row"><td colspan="6">Loading programs…</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
-        <p class="note">Not in any order or ranking.</p>
+      </div>
 
-        <div class="edit-bar" hidden>
-          <p class="edit-hint">Editing. Saving updates the file on GitHub; the live site shows changes about a minute later.</p>
-          <div class="edit-actions">
-            <button type="button" class="btn" data-action="add">+ Add program</button>
-            <button type="button" class="btn btn--ghost" data-action="forget" title="Remove the saved GitHub token from this browser">Forget token</button>
-            <button type="button" class="btn btn--ghost" data-action="cancel">Cancel</button>
-            <button type="button" class="btn btn--primary" data-action="save">Save changes</button>
+      <div class="subpanel" role="tabpanel" id="summer-2027-additional" aria-labelledby="subtab-summer-2027-additional" hidden>
+        <p class="note">Read-only list of other programs and summer courses considered.</p>
+        <div class="block block--wide">
+          <h3>Programs <span class="count">25</span></h3>
+          <div class="table-wrap">
+            <table class="apps apps--list">
+              <thead>
+                <tr><th>Program</th><th>Age requirement</th><th>Paid or not</th><th>Prestige (1–5)</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Program"><strong>RSI</strong></td>
+                  <td data-label="Age requirement">No</td>
+                  <td data-label="Paid or not"><span class="free">Free</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 5 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="num">5</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>SIMR</strong></td>
+                  <td data-label="Age requirement">No</td>
+                  <td data-label="Paid or not"><span class="free">Free</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 5 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="num">5</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>ASSIP</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not">$1,299</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 4 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="num">4</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>Stanford AIMI</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not">$3,000</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 3 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>High School Research Academy – UT Austin</strong></td>
+                  <td data-label="Age requirement"><span class="muted" title="Not known yet">Unknown</span></td>
+                  <td data-label="Paid or not">$4,500</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 3 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>COSMOS</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not">$5,793</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 4 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="num">4</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>Stanford Pre-College</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not">$3,200</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 3 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>Georgetown Gateway Program</strong></td>
+                  <td data-label="Age requirement"><span class="muted" title="Not known yet">Unknown</span></td>
+                  <td data-label="Paid or not"><span class="muted" title="Not known yet">Unknown</span></td>
+                  <td data-label="Prestige (1–5)"><span class="muted">Not rated</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>Notre Dame – DNA Learning Center</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not">$195 – $1,720</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>Cold Spring Harbor – DNA Learning Center</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not">Course specific</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>Texas A&amp;M Bioforce</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not">Course specific</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>RPI – Biomedical Engineering Summer Program</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not">$1,250</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>CMU Biomedical Computation Camp</strong></td>
+                  <td data-label="Age requirement">No</td>
+                  <td data-label="Paid or not">$10,750</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 3 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>UW BioImpact</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not">$200 – $800</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>UNC Wildlife Wonders</strong></td>
+                  <td data-label="Age requirement"><span class="muted" title="Not known yet">Unknown</span></td>
+                  <td data-label="Paid or not"><span class="muted">—</span></td>
+                  <td data-label="Prestige (1–5)"><span class="muted">Not rated</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>MIRCORE</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not">$600</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>UCSF Pitch</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not"><span class="free">Free</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 3 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>UCSF Think Like a Cancer Scientist</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not"><span class="muted" title="Not known yet">Unknown</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>Stanford SAGE at SLAC</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not"><span class="free">Free</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 3 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>Stanford EXPLORE</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not">$800/week</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>Stanford Clinical Anatomy</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not">$4,000</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>Stanford CARE Explorers: AI x Precision Health</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not">$5,725</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>UC Davis Young Scholars</strong></td>
+                  <td data-label="Age requirement">No</td>
+                  <td data-label="Paid or not">$7,750</td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 4 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="num">4</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>HOYA Summer Program</strong></td>
+                  <td data-label="Age requirement"><span class="muted" title="Not known yet">Unknown</span></td>
+                  <td data-label="Paid or not"><span class="muted" title="Not known yet">Unknown</span></td>
+                  <td data-label="Prestige (1–5)"><span class="muted">Not rated</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>UCLA Neuro Camp</strong></td>
+                  <td data-label="Age requirement">No – need to live in LA</td>
+                  <td data-label="Paid or not"><span class="muted" title="Not known yet">Unknown</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 3 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3</span></span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
-        <p class="save-status" role="status" aria-live="polite" hidden></p>
-
-        <form class="filters" role="search" aria-label="Filter programs">
-          <label class="filter filter--search">
-            <span>Search</span>
-            <input type="search" name="q" placeholder="Program, topic, place…" autocomplete="off">
-          </label>
-          <label class="filter">
-            <span>Format</span>
-            <select name="format">
-              <option value="">Any</option>
-              <option value="in-person">In-person</option>
-              <option value="virtual">Virtual</option>
-              <option value="residential">Residential</option>
-            </select>
-          </label>
-          <label class="filter">
-            <span>Cost</span>
-            <select name="cost">
-              <option value="">Any</option>
-              <option value="0-3500">Up to $3,500</option>
-              <option value="3501-5000">$3,501 – $5,000</option>
-              <option value="5001-">Over $5,000</option>
-              <option value="tbd">Amount TBD</option>
-            </select>
-          </label>
-          <label class="filter">
-            <span>Apps close</span>
-            <select name="close">
-              <option value="">Any</option>
-            </select>
-          </label>
-          <label class="filter">
-            <span>Host</span>
-            <select name="host">
-              <option value="">Any</option>
-              <option value="stanford">Stanford</option>
-              <option value="other">Other universities</option>
-            </select>
-          </label>
-          <div class="filter-status">
-            <output class="filter-count" aria-live="polite"></output>
-            <button type="reset" class="filter-reset" hidden>Clear filters</button>
+        <div class="block block--wide">
+          <h3>Summer Courses <span class="count">12</span></h3>
+          <div class="table-wrap">
+            <table class="apps apps--list">
+              <thead>
+                <tr><th>Program</th><th>Age requirement</th><th>Paid or not</th><th>Prestige (1–5)</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Program"><strong>UChicago</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not"><span class="muted">—</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2–3 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="maybe"></i><i></i><i></i></span><span class="num">2–3</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>UMD Terp Young Scholars</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not"><span class="muted">—</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>Tulane Pre-College</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not"><span class="muted">—</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>UVA Inspire</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not"><span class="muted">—</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>UAB Summer Science</strong></td>
+                  <td data-label="Age requirement"><span class="muted" title="Not known yet">Unknown</span></td>
+                  <td data-label="Paid or not"><span class="muted">—</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 3 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>NCSSM</strong></td>
+                  <td data-label="Age requirement"><span class="muted" title="Not known yet">Unknown</span></td>
+                  <td data-label="Paid or not"><span class="muted">—</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2–4 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="maybe"></i><i class="maybe"></i><i></i></span><span class="num">2–4</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>Old Dominion Bioelectronics</strong></td>
+                  <td data-label="Age requirement"><span class="muted" title="Not known yet">Unknown</span></td>
+                  <td data-label="Paid or not"><span class="muted">—</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>STEM Summer Institute</strong></td>
+                  <td data-label="Age requirement"><span class="muted" title="Not known yet">Unknown</span></td>
+                  <td data-label="Paid or not"><span class="muted">—</span></td>
+                  <td data-label="Prestige (1–5)"><span class="muted">Not rated</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>UWM Summer Enrichment</strong></td>
+                  <td data-label="Age requirement"><span class="muted" title="Not known yet">Unknown</span></td>
+                  <td data-label="Paid or not"><span class="muted">—</span></td>
+                  <td data-label="Prestige (1–5)"><span class="muted">Not rated</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>UChicago Bio &amp; Modern Applications</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not"><span class="muted">—</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 3 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="num">3</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>UC Davis Biology Boot Camp</strong></td>
+                  <td data-label="Age requirement">Yes</td>
+                  <td data-label="Paid or not"><span class="muted">—</span></td>
+                  <td data-label="Prestige (1–5)"><span class="prestige" aria-label="Prestige 2 out of 5"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="num">2</span></span></td>
+                </tr>
+                <tr>
+                  <td data-label="Program"><strong>UCSF</strong></td>
+                  <td data-label="Age requirement"><span class="muted" title="Not known yet">Unknown</span></td>
+                  <td data-label="Paid or not"><span class="muted">—</span></td>
+                  <td data-label="Prestige (1–5)"><span class="muted">Not rated</span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        </form>
-
-        <div class="table-wrap">
-          <table class="apps apps--programs">
-            <thead>
-              <tr><th>Program</th><th>Apps open</th><th>Apps close</th><th>Program dates</th><th>Cost</th><th>Location</th></tr>
-            </thead>
-            <tbody>
-              <tr class="empty-row"><td colspan="6">Loading programs…</td></tr>
-            </tbody>
-          </table>
         </div>
       </div>
       <div class="grid">
