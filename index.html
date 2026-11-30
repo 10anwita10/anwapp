@@ -3,81 +3,276 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Site</title>
-  <meta name="description" content="A short description of this site.">
+  <title>My Journey</title>
+  <meta name="description" content="My middle and high school journey: classes, activities, and summer programs, year by year.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="#">My Site</a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
-      <nav>
-        <ul id="nav-links" class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#info">Info</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+    <div class="container">
+      <p class="eyebrow">Middle &amp; High School</p>
+      <h1 class="site-title">My Journey</h1>
+      <p class="site-subtitle">Classes, activities, and summer programs, year by year.</p>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <h1>Welcome to My Site</h1>
-        <p>A one-line summary of what this site is about.</p>
-        <a class="button" href="#info">Learn more</a>
+  <nav class="tabs-wrap" aria-label="Years">
+    <div class="container">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-grade-7" aria-controls="grade-7" aria-selected="true">
+          <span class="tab-kind">Grade</span><span class="tab-label">7th Grade</span>
+        </button>
+        <button class="tab" role="tab" id="tab-grade-8" aria-controls="grade-8" aria-selected="false" tabindex="-1">
+          <span class="tab-kind">Grade</span><span class="tab-label">8th Grade</span>
+        </button>
+        <button class="tab" role="tab" id="tab-grade-9" aria-controls="grade-9" aria-selected="false" tabindex="-1">
+          <span class="tab-kind">Grade</span><span class="tab-label">9th Grade</span>
+        </button>
+        <button class="tab tab--summer" role="tab" id="tab-summer-2027" aria-controls="summer-2027" aria-selected="false" tabindex="-1">
+          <span class="tab-kind">Summer</span><span class="tab-label">2027 Summer Apps</span>
+        </button>
+        <button class="tab" role="tab" id="tab-grade-10" aria-controls="grade-10" aria-selected="false" tabindex="-1">
+          <span class="tab-kind">Grade</span><span class="tab-label">10th Grade</span>
+        </button>
+        <button class="tab tab--summer" role="tab" id="tab-summer-2028" aria-controls="summer-2028" aria-selected="false" tabindex="-1">
+          <span class="tab-kind">Summer</span><span class="tab-label">2028 Summer Apps</span>
+        </button>
+        <button class="tab" role="tab" id="tab-grade-11" aria-controls="grade-11" aria-selected="false" tabindex="-1">
+          <span class="tab-kind">Grade</span><span class="tab-label">11th Grade</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ===================== 7th GRADE ===================== -->
+    <section class="panel" role="tabpanel" id="grade-7" aria-labelledby="tab-grade-7">
+      <div class="panel-head">
+        <h2>7th Grade</h2>
+        <p class="panel-meta">School year 2024–25</p>
+      </div>
+      <div class="grid">
+        <article class="block"><h3>Classes</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Activities &amp; Clubs</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Awards &amp; Achievements</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Projects</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block block--wide"><h3>Highlights &amp; Reflections</h3><p class="empty">Content coming soon.</p></article>
       </div>
     </section>
 
-    <section id="about" class="container section">
-      <h2>About</h2>
-      <p>Write a few sentences here about who you are or what this site covers.</p>
-    </section>
-
-    <section id="info" class="container section">
-      <h2>Information</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Topic one</h3>
-          <p>Details about the first topic.</p>
-        </article>
-        <article class="card">
-          <h3>Topic two</h3>
-          <p>Details about the second topic.</p>
-        </article>
-        <article class="card">
-          <h3>Topic three</h3>
-          <p>Details about the third topic.</p>
-        </article>
+    <!-- ===================== 8th GRADE ===================== -->
+    <section class="panel" role="tabpanel" id="grade-8" aria-labelledby="tab-grade-8" hidden>
+      <div class="panel-head">
+        <h2>8th Grade</h2>
+        <p class="panel-meta">School year 2025–26</p>
+      </div>
+      <div class="grid">
+        <article class="block"><h3>Classes</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Activities &amp; Clubs</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Awards &amp; Achievements</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Projects</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block block--wide"><h3>Highlights &amp; Reflections</h3><p class="empty">Content coming soon.</p></article>
       </div>
     </section>
 
-    <section id="faq" class="container section">
-      <h2>FAQ</h2>
-      <details>
-        <summary>What is this site for?</summary>
-        <p>Answer goes here.</p>
-      </details>
-      <details>
-        <summary>How can I get involved?</summary>
-        <p>Answer goes here.</p>
-      </details>
+    <!-- ===================== 9th GRADE ===================== -->
+    <section class="panel" role="tabpanel" id="grade-9" aria-labelledby="tab-grade-9" hidden>
+      <div class="panel-head">
+        <h2>9th Grade</h2>
+        <p class="panel-meta">School year 2026–27</p>
+      </div>
+      <div class="grid">
+        <article class="block"><h3>Classes</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Activities &amp; Clubs</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Awards &amp; Achievements</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Projects</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block block--wide"><h3>Highlights &amp; Reflections</h3><p class="empty">Content coming soon.</p></article>
+      </div>
     </section>
 
-    <section id="contact" class="container section">
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
+    <!-- ===================== 2027 SUMMER APPS ===================== -->
+    <section class="panel panel--summer" role="tabpanel" id="summer-2027" aria-labelledby="tab-summer-2027" hidden>
+      <div class="panel-head">
+        <h2>2027 Summer Apps</h2>
+        <p class="panel-meta">Programs for the summer after 9th grade</p>
+      </div>
+      <div class="block block--wide programs" data-source="data/summer-2027.json">
+        <div class="block-head">
+          <h3>Programs <span class="count" data-count></span></h3>
+          <div class="head-actions">
+            <button type="button" class="btn btn--icon" data-action="add" aria-label="Add a new program" title="Add a new program">+</button>
+            <button type="button" class="btn" data-action="edit">Edit</button>
+          </div>
+        </div>
+        <p class="note">Not in any order or ranking.</p>
+
+        <div class="edit-bar" hidden>
+          <p class="edit-hint">Editing. Saving updates the file on GitHub; the live site shows changes about a minute later.</p>
+          <div class="edit-actions">
+            <button type="button" class="btn" data-action="add">+ Add program</button>
+            <button type="button" class="btn btn--ghost" data-action="forget" title="Remove the saved GitHub token from this browser">Forget token</button>
+            <button type="button" class="btn btn--ghost" data-action="cancel">Cancel</button>
+            <button type="button" class="btn btn--primary" data-action="save">Save changes</button>
+          </div>
+        </div>
+        <p class="save-status" role="status" aria-live="polite" hidden></p>
+
+        <form class="filters" role="search" aria-label="Filter programs">
+          <label class="filter filter--search">
+            <span>Search</span>
+            <input type="search" name="q" placeholder="Program, topic, place…" autocomplete="off">
+          </label>
+          <label class="filter">
+            <span>Format</span>
+            <select name="format">
+              <option value="">Any</option>
+              <option value="in-person">In-person</option>
+              <option value="virtual">Virtual</option>
+              <option value="residential">Residential</option>
+            </select>
+          </label>
+          <label class="filter">
+            <span>Cost</span>
+            <select name="cost">
+              <option value="">Any</option>
+              <option value="0-3500">Up to $3,500</option>
+              <option value="3501-5000">$3,501 – $5,000</option>
+              <option value="5001-">Over $5,000</option>
+              <option value="tbd">Amount TBD</option>
+            </select>
+          </label>
+          <label class="filter">
+            <span>Apps close</span>
+            <select name="close">
+              <option value="">Any</option>
+            </select>
+          </label>
+          <label class="filter">
+            <span>Host</span>
+            <select name="host">
+              <option value="">Any</option>
+              <option value="stanford">Stanford</option>
+              <option value="other">Other universities</option>
+            </select>
+          </label>
+          <div class="filter-status">
+            <output class="filter-count" aria-live="polite"></output>
+            <button type="reset" class="filter-reset" hidden>Clear filters</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table class="apps apps--programs">
+            <thead>
+              <tr><th>Program</th><th>Apps open</th><th>Apps close</th><th>Program dates</th><th>Cost</th><th>Location</th></tr>
+            </thead>
+            <tbody>
+              <tr class="empty-row"><td colspan="6">Loading programs…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="block"><h3>Essays &amp; Prep</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Outcome &amp; Reflections</h3><p class="empty">Content coming soon.</p></article>
+      </div>
     </section>
+
+    <!-- ===================== 10th GRADE ===================== -->
+    <section class="panel" role="tabpanel" id="grade-10" aria-labelledby="tab-grade-10" hidden>
+      <div class="panel-head">
+        <h2>10th Grade</h2>
+        <p class="panel-meta">School year 2027–28</p>
+      </div>
+      <div class="grid">
+        <article class="block"><h3>Classes</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Activities &amp; Clubs</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Awards &amp; Achievements</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Projects</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block block--wide"><h3>Highlights &amp; Reflections</h3><p class="empty">Content coming soon.</p></article>
+      </div>
+    </section>
+
+    <!-- ===================== 2028 SUMMER APPS ===================== -->
+    <section class="panel panel--summer" role="tabpanel" id="summer-2028" aria-labelledby="tab-summer-2028" hidden>
+      <div class="panel-head">
+        <h2>2028 Summer Apps</h2>
+        <p class="panel-meta">Programs for the summer after 10th grade</p>
+      </div>
+      <div class="block block--wide">
+        <h3>Programs</h3>
+        <div class="table-wrap">
+          <table class="apps">
+            <thead>
+              <tr><th>Program</th><th>Area</th><th>Deadline</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr class="empty-row"><td colspan="4">No programs added yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="legend">
+          <span class="status status--planned">Planned</span>
+          <span class="status status--applied">Applied</span>
+          <span class="status status--accepted">Accepted</span>
+          <span class="status status--waitlist">Waitlisted</span>
+          <span class="status status--declined">Not admitted</span>
+        </p>
+      </div>
+      <div class="grid">
+        <article class="block"><h3>Essays &amp; Prep</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Outcome &amp; Reflections</h3><p class="empty">Content coming soon.</p></article>
+      </div>
+    </section>
+
+    <!-- ===================== 11th GRADE ===================== -->
+    <section class="panel" role="tabpanel" id="grade-11" aria-labelledby="tab-grade-11" hidden>
+      <div class="panel-head">
+        <h2>11th Grade</h2>
+        <p class="panel-meta">School year 2028–29</p>
+      </div>
+      <div class="grid">
+        <article class="block"><h3>Classes</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Activities &amp; Clubs</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Awards &amp; Achievements</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block"><h3>Projects</h3><p class="empty">Content coming soon.</p></article>
+        <article class="block block--wide"><h3>Highlights &amp; Reflections</h3><p class="empty">Content coming soon.</p></article>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; <span id="year"></span> My Site</p>
+      <p>&copy; <span id="year"></span> My Journey</p>
     </div>
   </footer>
+
+  <dialog class="token-dialog" id="token-dialog">
+    <form method="dialog">
+      <h2>Sign in to edit</h2>
+      <p>Saving writes to the <strong>10anwita10/anwapp</strong> repository on GitHub, so you need a GitHub token that can write to it.</p>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
+        <li>Repository access: <em>Only select repositories</em> → <code>anwapp</code>.</li>
+        <li>Permissions → Repository → <em>Contents</em>: <strong>Read and write</strong>.</li>
+        <li>Generate, copy, and paste it below.</li>
+      </ol>
+      <label class="filter">
+        <span>GitHub token</span>
+        <input type="password" name="token" placeholder="github_pat_…" autocomplete="off" required>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="remember" checked>
+        Remember on this device (don't tick on a shared computer)
+      </label>
+      <div class="edit-actions">
+        <button type="submit" class="btn btn--ghost" value="cancel" formnovalidate>Cancel</button>
+        <button type="submit" class="btn btn--primary" value="ok">Continue</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="script.js"></script>
 </body>

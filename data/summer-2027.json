@@ -1,0 +1,110 @@
+[
+  {
+    "name": "PROMYS",
+    "desc": "Exceptional mathematics program; highest selection prestige",
+    "appsOpen": "January 2027",
+    "appsClose": "Late Feb",
+    "dates": "June 27 – August 7",
+    "cost": "$8,000",
+    "location": "Boston University"
+  },
+  {
+    "name": "COSMOS",
+    "desc": "Strong selective STEM program; California eligible",
+    "appsOpen": "Jan 6, 2027",
+    "appsClose": "Feb 5",
+    "dates": "July 5 – July 31",
+    "cost": "$5,793",
+    "location": "UC Davis, Irvine, UCLA, Merced, San Diego, Santa Cruz — Residential"
+  },
+  {
+    "name": "ASSIP",
+    "desc": "Potential for original mentored research",
+    "appsOpen": "Dec 7, 2026",
+    "appsClose": "Feb 12",
+    "dates": "TBD — approximately 8 weeks in summer",
+    "cost": "$1,299",
+    "location": "George Mason University, Virginia — In-person, hybrid or virtual"
+  },
+  {
+    "name": "Stanford AIMI Research",
+    "desc": "Directly aligned with computational biology and health AI",
+    "appsOpen": "Nov 10, 2026",
+    "appsClose": "Feb 1",
+    "dates": "S1: June 14–25; S2: July 12–23",
+    "cost": "$3,000",
+    "location": "Virtual — Stanford University"
+  },
+  {
+    "name": "UT Austin HSRA",
+    "desc": "Hands-on research opportunity if fully eligible",
+    "appsOpen": "Mid Jan",
+    "appsClose": "March",
+    "dates": "June 7 – July 14",
+    "cost": "$4,500",
+    "location": "University of Texas, Austin, TX — In-person, nonresidential"
+  },
+  {
+    "name": "Stanford CARE Explorers",
+    "desc": "AI and precision health with accessible grade eligibility",
+    "appsOpen": "Nov 3, 2026",
+    "appsClose": "Jan 14",
+    "dates": "S1: June 14–25; S2: July 6–16; S3: July 19–30",
+    "cost": "$5,725 in person; $3,500 virtual",
+    "location": "Stanford, CA — In-person or virtual"
+  },
+  {
+    "name": "Stanford Pre-Collegiate",
+    "desc": "Academic depth through AI, biotechnology, or advanced science",
+    "appsOpen": "Early December",
+    "appsClose": "March 4",
+    "dates": "S1: June 14–25; S2: July 12–23",
+    "cost": "$3,250",
+    "location": "Virtual — Stanford University"
+  },
+  {
+    "name": "Stanford SASI",
+    "desc": "Clinical medicine experience",
+    "appsOpen": "September 1",
+    "appsClose": "Feb 22",
+    "dates": "Foundations: June 21 – July 2; Clinical Skills: July 12–16; Virtual: July 26 – August 6",
+    "cost": "Paid (amount TBD)",
+    "location": "Stanford, CA — In-person or virtual"
+  },
+  {
+    "name": "Stanford Clinical Anatomy",
+    "desc": "Anatomy and biomedical exposure",
+    "appsOpen": "Jan 4",
+    "appsClose": "March 12",
+    "dates": "S1: June 14–18; S2: June 28 – July 2; S3: July 12–16",
+    "cost": "$4,000",
+    "location": "Stanford, CA — In-person, nonresidential"
+  },
+  {
+    "name": "Stanford EXPLORE",
+    "desc": "Broad biological research lectures",
+    "appsOpen": "March 1",
+    "appsClose": "Until spots filled",
+    "dates": "July 6–30 (tentative)",
+    "cost": "Paid (amount TBD)",
+    "location": "Stanford, CA — In-person or virtual"
+  },
+  {
+    "name": "Stanford AIMI Bootcamp",
+    "desc": "Introductory alternative to the research internship",
+    "appsOpen": "November 10",
+    "appsClose": "Feb 1",
+    "dates": "S1: June 14–25; S2: July 12–23",
+    "cost": "$3,250",
+    "location": "Virtual — Stanford University"
+  },
+  {
+    "name": "Stanford AI4ALL",
+    "desc": "",
+    "appsOpen": "Mid December",
+    "appsClose": "Feb 1",
+    "dates": "Online: June 21 – July 2; Residential: July 18–30",
+    "cost": "Paid (amount TBD)",
+    "location": "Stanford, CA — Residential or virtual"
+  }
+]

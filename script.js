@@ -1,19 +1,450 @@
 // Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Mobile menu toggle
-const toggle = document.querySelector(".menu-toggle");
-const links = document.getElementById("nav-links");
+// ---------- Tabs ----------
+const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
 
-toggle.addEventListener("click", () => {
-  const open = links.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", open);
+function selectTab(tab, { focus = false, updateHash = true } = {}) {
+  tabs.forEach((t, i) => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    panels[i].hidden = !on;
+  });
+  if (focus) tab.focus();
+  tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (updateHash) history.replaceState(null, "", "#" + tab.getAttribute("aria-controls"));
+}
+
+tabs.forEach((tab) => tab.addEventListener("click", () => selectTab(tab)));
+
+// Arrow keys / Home / End move between tabs
+document.querySelector('[role="tablist"]').addEventListener("keydown", (e) => {
+  const i = tabs.indexOf(document.activeElement);
+  if (i < 0) return;
+  let next = null;
+  if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+  else if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+  else if (e.key === "Home") next = tabs[0];
+  else if (e.key === "End") next = tabs[tabs.length - 1];
+  if (next) {
+    e.preventDefault();
+    selectTab(next, { focus: true });
+  }
 });
 
-// Close the mobile menu after picking a link
-links.querySelectorAll("a").forEach((a) =>
-  a.addEventListener("click", () => {
-    links.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-  })
-);
+// Open the tab named in the URL (e.g. #summer-2027), so each tab has its own link
+function fromHash() {
+  const id = location.hash.slice(1);
+  const tab = tabs.find((t) => t.getAttribute("aria-controls") === id);
+  if (tab) selectTab(tab, { updateHash: false });
+}
+window.addEventListener("hashchange", fromHash);
+fromHash();
+
+// =====================================================================
+// Editable program tables
+//
+// Each `.programs[data-source]` block loads its rows from a JSON file in
+// this repo. Anyone can view and filter. Editors click Edit, paste a
+// GitHub token once, change cells, and Save — which commits the JSON file
+// back to the repo through the GitHub API. GitHub Pages then republishes.
+// =====================================================================
+
+const GITHUB = { owner: "10anwita10", repo: "anwapp", branch: "main" };
+const TOKEN_KEY = "anwapp-github-token";
+
+const COLUMNS = [
+  // Program cell holds two fields: name + description
+  { key: "appsOpen", label: "Apps open" },
+  { key: "appsClose", label: "Apps close" },
+  { key: "dates", label: "Program dates" },
+  { key: "cost", label: "Cost" },
+  { key: "location", label: "Location" },
+];
+const EMPTY_PROGRAM = { name: "", desc: "", appsOpen: "", appsClose: "", dates: "", cost: "", location: "" };
+
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+// ---- Filter values, worked out from the text so editors never tag anything ----
+function deriveTags(p) {
+  const loc = (p.location || "").toLowerCase();
+  const virtual = /virtual|online|hybrid/.test(loc);
+  const residential = /\bresidential\b/.test(loc); // "nonresidential" doesn't match
+  const inPerson = /in-person|in person|residential/.test(loc) || !virtual;
+  const format = [inPerson && "in-person", virtual && "virtual", residential && "residential"].filter(Boolean);
+
+  const costs = ((p.cost || "").match(/\d[\d,]*/g) || [])
+    .map((n) => Number(n.replace(/,/g, "")))
+    .filter((n) => n >= 100);
+
+  const closeText = (p.appsClose || "").toLowerCase();
+  let close = "";
+  if (/until|rolling|filled/.test(closeText)) close = "rolling";
+  else {
+    const m = closeText.match(/jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/);
+    if (m) close = m[0];
+  }
+
+  const host = /stanford/i.test(`${p.name} ${p.location}`) ? "stanford" : "other";
+  return { format, costs, close, host };
+}
+
+function costMatches(costs, range) {
+  if (!range) return true;
+  if (range === "tbd") return costs.length === 0;
+  const [lo, hi] = range.split("-").map((n) => (n === "" ? Infinity : Number(n)));
+  return costs.some((c) => c >= lo && c <= hi);
+}
+
+// ---- Text <-> base64 that keeps characters like "–" intact ----
+const toBase64 = (str) => {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach((b) => (bin += String.fromCharCode(b)));
+  return btoa(bin);
+};
+const fromBase64 = (b64) =>
+  new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
+
+// ---- Token storage ----
+const getToken = () => localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY);
+function storeToken(token, remember) {
+  (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, token);
+}
+function forgetToken() {
+  localStorage.removeItem(TOKEN_KEY);
+  sessionStorage.removeItem(TOKEN_KEY);
+}
+
+function askForToken() {
+  const dialog = document.getElementById("token-dialog");
+  const form = dialog.querySelector("form");
+  form.reset();
+  dialog.showModal();
+  return new Promise((resolve) => {
+    dialog.addEventListener(
+      "close",
+      () => {
+        const token = form.token.value.trim();
+        if (dialog.returnValue === "ok" && token) {
+          storeToken(token, form.remember.checked);
+          resolve(token);
+        } else resolve(null);
+      },
+      { once: true }
+    );
+  });
+}
+
+async function github(path, token, options = {}) {
+  const res = await fetch(`https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/${path}`, {
+    ...options,
+    headers: {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${token}`,
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(options.body ? { "Content-Type": "application/json" } : {}),
+    },
+  });
+  const body = await res.json().catch(() => ({}));
+  return { status: res.status, ok: res.ok, body };
+}
+
+function el(tag, { dataset, ...props } = {}, children = []) {
+  const node = Object.assign(document.createElement(tag), props);
+  if (dataset) Object.assign(node.dataset, dataset);
+  children.forEach((c) => node.append(c));
+  return node;
+}
+
+// ---- One editable program table ----
+function setupPrograms(block) {
+  const source = block.dataset.source;
+  const tbody = block.querySelector("tbody");
+  const form = block.querySelector("form.filters");
+  const countBadge = block.querySelector("[data-count]");
+  const filterCount = form.querySelector(".filter-count");
+  const resetBtn = form.querySelector(".filter-reset");
+  const closeSelect = form.querySelector('select[name="close"]');
+  const editBtn = block.querySelector('[data-action="edit"]');
+  const editBar = block.querySelector(".edit-bar");
+  const status = block.querySelector(".save-status");
+
+  let programs = []; // what's published
+  let draft = null; // copy being edited (null when not editing)
+  let sha = null; // GitHub's version id of the file, to catch conflicting saves
+  let dirty = false;
+
+  function showStatus(message, kind = "info") {
+    status.textContent = message;
+    status.dataset.kind = kind;
+    status.hidden = !message;
+  }
+
+  // -- Close-month filter options come from the data itself --
+  function refreshCloseOptions() {
+    const current = closeSelect.value;
+    const found = new Set(programs.map((p) => deriveTags(p).close).filter(Boolean));
+    const options = MONTHS.filter((m) => found.has(m)).map((m) => [m, MONTH_NAMES[MONTHS.indexOf(m)]]);
+    if (found.has("rolling")) options.push(["rolling", "Until spots filled"]);
+    closeSelect.replaceChildren(
+      el("option", { value: "", textContent: "Any" }),
+      ...options.map(([value, label]) => el("option", { value, textContent: label }))
+    );
+    closeSelect.value = options.some(([v]) => v === current) ? current : "";
+  }
+
+  // -- View mode --
+  function renderView() {
+    const f = Object.fromEntries(new FormData(form));
+    const q = (f.q || "").trim().toLowerCase();
+    const rows = [];
+
+    programs.forEach((p) => {
+      const t = deriveTags(p);
+      const text = Object.values(p).join(" ").toLowerCase();
+      const match =
+        (!q || text.includes(q)) &&
+        (!f.format || t.format.includes(f.format)) &&
+        costMatches(t.costs, f.cost) &&
+        (!f.close || t.close === f.close) &&
+        (!f.host || t.host === f.host);
+      if (!match) return;
+
+      const programCell = el("td", { dataset: { label: "Program" } }, [el("strong", { textContent: p.name })]);
+      if (p.desc) programCell.append(el("span", { className: "desc", textContent: p.desc }));
+      rows.push(
+        el("tr", {}, [
+          programCell,
+          ...COLUMNS.map((c) => el("td", { textContent: p[c.key] || "", dataset: { label: c.label } })),
+        ])
+      );
+    });
+
+    if (rows.length === 0) {
+      const msg = programs.length ? "No programs match these filters." : "No programs yet.";
+      rows.push(el("tr", { className: "empty-row" }, [el("td", { colSpan: 6, textContent: msg })]));
+    }
+    tbody.replaceChildren(...rows);
+
+    const filtering = q || f.format || f.cost || f.close || f.host;
+    const shown = rows[0].classList.contains("empty-row") ? 0 : rows.length;
+    filterCount.textContent = filtering ? `Showing ${shown} of ${programs.length}` : `Showing all ${programs.length}`;
+    resetBtn.hidden = !filtering;
+    countBadge.textContent = programs.length;
+    form.querySelectorAll("select").forEach((s) => s.classList.toggle("active", s.value !== ""));
+  }
+
+  // -- Edit mode --
+  function field(i, key, label, multiline = true) {
+    const input = el(multiline ? "textarea" : "input", {
+      className: "cell-input",
+      value: draft[i][key] || "",
+      rows: 1,
+      ariaLabel: `${label}, row ${i + 1}`,
+      placeholder: label,
+    });
+    input.dataset.index = i;
+    input.dataset.key = key;
+    return input;
+  }
+
+  function renderEdit() {
+    const rows = draft.map((p, i) => {
+      const remove = el("button", { type: "button", className: "row-remove", textContent: "Remove" });
+      remove.dataset.remove = i;
+      return el("tr", { className: "editing-row" }, [
+        el("td", { dataset: { label: "Program" } }, [
+          field(i, "name", "Program name", false),
+          field(i, "desc", "Short description"),
+          remove,
+        ]),
+        ...COLUMNS.map((c) => el("td", { dataset: { label: c.label } }, [field(i, c.key, c.label)])),
+      ]);
+    });
+    // Last row: a full-width "+" button for adding another program
+    const addBtn = el("button", { type: "button", className: "add-row-btn", textContent: "+ Add program" });
+    addBtn.dataset.action = "add";
+    rows.push(el("tr", { className: "add-row" }, [el("td", { colSpan: 6 }, [addBtn])]));
+    tbody.replaceChildren(...rows);
+    tbody.querySelectorAll("textarea").forEach(autoGrow);
+    countBadge.textContent = draft.length;
+  }
+
+  function autoGrow(t) {
+    t.style.height = "auto";
+    t.style.height = t.scrollHeight + 2 + "px";
+  }
+
+  function setEditing(on) {
+    block.classList.toggle("is-editing", on);
+    editBar.hidden = !on;
+    block.querySelector(".head-actions").hidden = on;
+    form.hidden = on;
+  }
+
+  // Add a blank program at the bottom and put the cursor in its name box.
+  // Works from view mode too: it switches to editing first.
+  async function addRow() {
+    if (!draft) {
+      await startEditing();
+      if (!draft) return; // sign-in cancelled or failed
+    }
+    draft.push({ ...EMPTY_PROGRAM });
+    dirty = true;
+    renderEdit();
+    const rows = tbody.querySelectorAll("tr.editing-row");
+    const name = rows[rows.length - 1].querySelector("input.cell-input");
+    name.scrollIntoView({ block: "center", behavior: "smooth" });
+    name.focus({ preventScroll: true });
+  }
+
+  tbody.addEventListener("input", (e) => {
+    const t = e.target;
+    if (!draft || !t.dataset.key) return;
+    draft[t.dataset.index][t.dataset.key] = t.value;
+    dirty = true;
+    if (t.tagName === "TEXTAREA") autoGrow(t);
+  });
+
+  tbody.addEventListener("click", (e) => {
+    const i = e.target.dataset.remove;
+    if (i === undefined) return;
+    const name = draft[i].name || "this program";
+    if (!confirm(`Remove ${name}?`)) return;
+    draft.splice(Number(i), 1);
+    dirty = true;
+    renderEdit();
+  });
+
+  async function startEditing() {
+    let token = getToken() || (await askForToken());
+    if (!token) return;
+
+    editBtn.disabled = true;
+    showStatus("Loading the latest version from GitHub…");
+    const res = await github(`contents/${source}?ref=${GITHUB.branch}`, token);
+    editBtn.disabled = false;
+
+    if (res.status === 401) {
+      forgetToken();
+      return showStatus("That GitHub token didn't work (it may be wrong or expired). Click Edit to enter a new one.", "error");
+    }
+    if (res.ok) {
+      programs = JSON.parse(fromBase64(res.body.content));
+      sha = res.body.sha;
+    } else if (res.status === 404) {
+      sha = null; // file isn't on GitHub yet; the first save creates it
+    } else {
+      return showStatus(`Couldn't reach GitHub (error ${res.status}). Try again in a moment.`, "error");
+    }
+
+    draft = structuredClone(programs);
+    dirty = false;
+    setEditing(true);
+    renderEdit();
+    showStatus("");
+  }
+
+  function stopEditing() {
+    draft = null;
+    dirty = false;
+    setEditing(false);
+    refreshCloseOptions();
+    renderView();
+  }
+
+  async function save() {
+    const cleaned = draft
+      .map((p) => Object.fromEntries(Object.keys(EMPTY_PROGRAM).map((k) => [k, (p[k] || "").trim()])))
+      .filter((p) => Object.values(p).some(Boolean)); // drop fully blank rows
+    if (cleaned.some((p) => !p.name)) {
+      return showStatus("Every program needs a name before saving.", "error");
+    }
+
+    const token = getToken();
+    if (!token) return showStatus("Your GitHub token is missing. Click Cancel, then Edit to sign in again.", "error");
+
+    const saveBtn = block.querySelector('[data-action="save"]');
+    saveBtn.disabled = true;
+    showStatus("Saving to GitHub…");
+
+    const res = await github(`contents/${source}`, token, {
+      method: "PUT",
+      body: JSON.stringify({
+        message: `Update ${source.split("/").pop()} from the website`,
+        content: toBase64(JSON.stringify(cleaned, null, 2) + "\n"),
+        branch: GITHUB.branch,
+        ...(sha ? { sha } : {}),
+      }),
+    });
+    saveBtn.disabled = false;
+
+    if (res.ok) {
+      programs = cleaned;
+      sha = res.body.content.sha;
+      stopEditing();
+      return showStatus("Saved. The live site will show the changes in about a minute.", "success");
+    }
+    if (res.status === 401) {
+      forgetToken();
+      return showStatus("GitHub rejected the token. Your edits are still here — click Forget token, then Save again to enter a new one.", "error");
+    }
+    if (res.status === 403 || res.status === 404) {
+      return showStatus("This token can't write to the anwapp repository. Make sure it has Contents: Read and write access to anwapp.", "error");
+    }
+    if (res.status === 409 || res.status === 422) {
+      return showStatus("Someone else saved changes after you started editing. Copy anything you need, click Cancel, then Edit again to get their version.", "error");
+    }
+    showStatus(`Save failed (error ${res.status}${res.body.message ? ": " + res.body.message : ""}). Your edits are still here.`, "error");
+  }
+
+  block.addEventListener("click", async (e) => {
+    const action = e.target.dataset.action;
+    if (action === "edit") startEditing();
+    if (action === "add") addRow();
+    if (action === "cancel") {
+      if (dirty && !confirm("Discard your unsaved changes?")) return;
+      stopEditing();
+      showStatus("");
+    }
+    if (action === "save") save();
+    if (action === "forget") {
+      forgetToken();
+      showStatus("Token removed from this browser. You'll be asked for it again when you save.");
+      // Saving next will need a token; ask right away so edits aren't lost.
+      const token = await askForToken();
+      if (token) showStatus("New token saved. Click Save changes.");
+    }
+  });
+
+  window.addEventListener("beforeunload", (e) => {
+    if (dirty) e.preventDefault();
+  });
+
+  form.addEventListener("input", renderView);
+  form.addEventListener("submit", (e) => e.preventDefault());
+  form.addEventListener("reset", () => setTimeout(renderView));
+
+  // -- Initial load from the JSON file published with the site --
+  fetch(`${source}?v=${Date.now()}`)
+    .then((r) => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    })
+    .then((data) => {
+      programs = data;
+      refreshCloseOptions();
+      renderView();
+    })
+    .catch(() => {
+      tbody.replaceChildren(
+        el("tr", { className: "empty-row" }, [el("td", { colSpan: 6, textContent: "Couldn't load programs. Please refresh the page." })])
+      );
+    });
+}
+
+document.querySelectorAll(".programs[data-source]").forEach(setupPrograms);
