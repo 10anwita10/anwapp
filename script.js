@@ -95,9 +95,10 @@ const COLUMNS = [
   { key: "appsClose", label: "Apps close" },
   { key: "dates", label: "Program dates" },
   { key: "cost", label: "Cost" },
+  { key: "url", label: "Url" },
   { key: "location", label: "Location" },
 ];
-const EMPTY_PROGRAM = { status: "", name: "", desc: "", appsOpen: "", appsClose: "", dates: "", cost: "", location: "" };
+const EMPTY_PROGRAM = { status: "", name: "", desc: "", appsOpen: "", appsClose: "", dates: "", cost: "", url: "", location: "" };
 
 // Status column: same badges as the 9th grade activity cards
 const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 12.5 3.5 3.5 7.5-8"/></svg>';
@@ -106,6 +107,27 @@ const STATUSES = {
   "in-progress": { label: "In progress", className: "progress-badge", svg: CLOCK_SVG },
   completed: { label: "Completed", className: "done-badge", svg: CHECK_SVG },
 };
+// Url column: a short link showing the site's name; only http(s) addresses become links
+function urlLink(url) {
+  const text = (url || "").trim();
+  if (!text) return document.createTextNode("");
+  let parsed;
+  try {
+    parsed = new URL(/^https?:\/\//i.test(text) ? text : `https://${text}`);
+  } catch {
+    return document.createTextNode(text);
+  }
+  if (!/^https?:$/.test(parsed.protocol)) return document.createTextNode(text);
+  return el("a", {
+    href: parsed.href,
+    target: "_blank",
+    rel: "noopener",
+    className: "url-link",
+    title: parsed.href,
+    textContent: `${parsed.hostname.replace(/^www\./, "")} ↗`,
+  });
+}
+
 function statusBadge(status) {
   const st = STATUSES[status];
   if (!st) return document.createTextNode("");
@@ -269,14 +291,18 @@ function setupPrograms(block) {
         el("tr", {}, [
           el("td", { className: "status-cell", dataset: { label: "Status" } }, [statusBadge(p.status)]),
           programCell,
-          ...COLUMNS.map((c) => el("td", { textContent: p[c.key] || "", dataset: { label: c.label } })),
+          ...COLUMNS.map((c) =>
+            c.key === "url"
+              ? el("td", { className: "url-cell", dataset: { label: c.label } }, [urlLink(p.url)])
+              : el("td", { textContent: p[c.key] || "", dataset: { label: c.label } })
+          ),
         ])
       );
     });
 
     if (rows.length === 0) {
       const msg = programs.length ? "No programs match these filters." : "No programs yet.";
-      rows.push(el("tr", { className: "empty-row" }, [el("td", { colSpan: 7, textContent: msg })]));
+      rows.push(el("tr", { className: "empty-row" }, [el("td", { colSpan: 8, textContent: msg })]));
     }
     tbody.replaceChildren(...rows);
 
@@ -330,7 +356,7 @@ function setupPrograms(block) {
     // Last row: a full-width "+" button for adding another program
     const addBtn = el("button", { type: "button", className: "add-row-btn", textContent: "+ Add program" });
     addBtn.dataset.action = "add";
-    rows.push(el("tr", { className: "add-row" }, [el("td", { colSpan: 7 }, [addBtn])]));
+    rows.push(el("tr", { className: "add-row" }, [el("td", { colSpan: 8 }, [addBtn])]));
     tbody.replaceChildren(...rows);
     tbody.querySelectorAll("textarea").forEach(autoGrow);
     countBadge.textContent = draft.length;
@@ -504,7 +530,7 @@ function setupPrograms(block) {
     })
     .catch(() => {
       tbody.replaceChildren(
-        el("tr", { className: "empty-row" }, [el("td", { colSpan: 7, textContent: "Couldn't load programs. Please refresh the page." })])
+        el("tr", { className: "empty-row" }, [el("td", { colSpan: 8, textContent: "Couldn't load programs. Please refresh the page." })])
       );
     });
 }

@@ -579,12 +579,13 @@ input.cell-input { font-weight: 600; }
 /* Program list: full table on wide screens (fits without sideways scrolling) */
 .apps--programs { table-layout: fixed; }
 .apps--programs th.status-col { width: 2.75rem; }
-.apps--programs th:nth-child(2) { width: 21%; }
-.apps--programs th:nth-child(3) { width: 10%; }
-.apps--programs th:nth-child(4) { width: 10%; }
-.apps--programs th:nth-child(5) { width: 22%; }
-.apps--programs th:nth-child(6) { width: 13%; }
-.apps--programs th:nth-child(7) { width: 22%; }
+.apps--programs th:nth-child(2) { width: 19%; }  /* Program */
+.apps--programs th:nth-child(3) { width: 9%; }   /* Apps open */
+.apps--programs th:nth-child(4) { width: 9%; }   /* Apps close */
+.apps--programs th:nth-child(5) { width: 20%; }  /* Program dates */
+.apps--programs th:nth-child(6) { width: 12%; }  /* Cost */
+.apps--programs th:nth-child(7) { width: 12%; }  /* Url */
+.apps--programs th:nth-child(8) { width: 19%; }  /* Location */
 .apps--programs td { vertical-align: top; overflow-wrap: anywhere; }
 .apps--programs tbody tr:hover { background: var(--summer-soft); }
 .apps--programs tr[hidden] { display: none !important; }
@@ -1274,3 +1275,13 @@ a.award-card { text-decoration: none; }
   .apps--programs .empty-row td { display: block; }
   .apps--programs .empty-row td::before { content: none; }
 }
+
+/* Url column */
+.url-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--summer);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.url-link:hover { text-decoration: underline; }
