@@ -951,3 +951,136 @@ a.btn { display: inline-block; text-decoration: none; }
   background: #525659;
   padding: 1rem;
 }
+
+/* ---------- Grade tabs inside award sections ---------- */
+.grade-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: -0.25rem 0 1rem;
+}
+.grade-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}
+.grade-tab:hover { color: var(--text); border-color: var(--records); }
+.grade-tab[aria-pressed="true"] { background: var(--records); border-color: var(--records); color: #fff; }
+.grade-tab:focus-visible { outline: 2px solid var(--records); outline-offset: 2px; }
+.grade-tab-count {
+  font-size: 0.72rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--records-soft);
+  color: var(--records);
+}
+.grade-tab[aria-pressed="true"] .grade-tab-count { background: rgba(255, 255, 255, 0.25); color: #fff; }
+.grade-tab.is-empty:not([aria-pressed="true"]) { opacity: 0.6; }
+.grade-empty {
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* =====================================================================
+   Records & Achievements: one muted colour per section
+   Each .sec--* sets the colour variables that the cards, tabs and
+   titles inside it already use, so everything in a section matches.
+   ===================================================================== */
+.sec--reports { --records: #5b4fa8; --records-soft: #eeebf8; }  /* plum   */
+.sec--math    { --records: #9a4f63; --records-soft: #f6e7eb; }  /* dusty rose */
+.sec--science { --records: #3f7350; --records-soft: #e5f0e8; }  /* sage   */
+.sec--coding  { --records: #4b5875; --records-soft: #eaedf3; }  /* slate  */
+.sec--others  { --records: #8a5a3c; --records-soft: #f4ebe4; }  /* clay   */
+@media (prefers-color-scheme: dark) {
+  .sec--reports { --records: #a99cf0; --records-soft: #26223d; }
+  .sec--math    { --records: #e3a3b4; --records-soft: #36222a; }
+  .sec--science { --records: #92c7a2; --records-soft: #1c2c21; }
+  .sec--coding  { --records: #a5b1cc; --records-soft: #232838; }
+  .sec--others  { --records: #d9a582; --records-soft: #33251b; }
+}
+.sec { --accent: var(--records); }
+
+/* Each section sits on its own softly tinted panel */
+.panel--records .sec {
+  margin-bottom: 1.5rem;
+  padding: 1.4rem 1.5rem 1.5rem;
+  background: color-mix(in srgb, var(--records) 3%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--records) 14%, var(--border));
+  border-radius: 16px;
+  scroll-margin-top: 6.5rem; /* clear the sticky tab bar when jumping */
+}
+.panel--records .sec .section-title {
+  gap: 0.85rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--records) 16%, var(--border));
+}
+
+.sec-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 11px;
+  background: var(--records-soft);
+  color: var(--records);
+}
+.sec-icon svg { width: 1.35rem; height: 1.35rem; }
+
+.sec-heading { display: flex; flex-direction: column; gap: 0.05rem; }
+.sec-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.panel--records .sec .section-title h3 { font-size: 1.3rem; line-height: 1.2; }
+.panel--records .sec .section-title .count { margin-left: auto; }
+
+/* Cards stay white on the tinted panel, with the section colour as an accent */
+.panel--records .sec .award-card,
+.panel--records .sec .report-card { background: var(--surface); }
+
+/* Jump links at the top of the page */
+.sec-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: -0.25rem 0 1.5rem;
+}
+.sec-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.sec-link:hover { border-color: var(--records); background: var(--records-soft); }
+.sec-link:focus-visible { outline: 2px solid var(--records); outline-offset: 2px; }
+.sec-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--records); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@media (max-width: 640px) {
+  .panel--records .sec { padding: 1.1rem 1rem 1.2rem; }
+}

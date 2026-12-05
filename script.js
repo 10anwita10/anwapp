@@ -599,3 +599,58 @@ const MIME = { pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg
     image.removeAttribute("src");
   });
 })();
+
+// =====================================================================
+// Grade tabs for award sections (Records tab: Math, Science Fair, Coding)
+//
+// Each section marked data-grade-tabs gets a row of tabs:
+// All · 5th · 6th · 7th · 8th · 9th Grade. Clicking one shows only that
+// grade's cards (each card has data-grade="5" etc.).
+// =====================================================================
+(function setupGradeTabs() {
+  const GRADES = ["all", "5", "6", "7", "8", "9"];
+  const label = (g) => (g === "all" ? "All" : `${g}th Grade`);
+
+  document.querySelectorAll("[data-grade-tabs]").forEach((section) => {
+    const grid = section.querySelector(".award-grid");
+    const cards = Array.from(grid.querySelectorAll(".award-card"));
+    const what = section.dataset.emptyLabel || "achievements";
+
+    const bar = el("div", { className: "grade-tabs", ariaLabel: "Filter by grade" });
+    bar.setAttribute("role", "group");
+    const empty = el("p", { className: "empty grade-empty", hidden: true });
+
+    GRADES.forEach((g) => {
+      const n = g === "all" ? cards.length : cards.filter((c) => c.dataset.grade === g).length;
+      const btn = el("button", { type: "button", className: "grade-tab" }, [
+        label(g),
+        el("span", { className: "grade-tab-count", textContent: n }),
+      ]);
+      btn.dataset.grade = g;
+      btn.setAttribute("aria-pressed", g === "all");
+      if (n === 0) btn.classList.add("is-empty");
+      bar.append(btn);
+    });
+
+    function show(g) {
+      let visible = 0;
+      cards.forEach((c) => {
+        const on = g === "all" || c.dataset.grade === g;
+        c.hidden = !on;
+        if (on) visible++;
+      });
+      bar.querySelectorAll(".grade-tab").forEach((b) => b.setAttribute("aria-pressed", b.dataset.grade === g));
+      empty.textContent = g === "all" ? `No ${what} added yet.` : `No ${what} in ${label(g)} yet.`;
+      empty.hidden = visible > 0;
+    }
+
+    bar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".grade-tab");
+      if (btn) show(btn.dataset.grade);
+    });
+
+    section.querySelector(".section-title").after(bar);
+    grid.after(empty);
+    show("all");
+  });
+})();

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Journey</title>
   <meta name="description" content="My middle and high school journey: classes, activities, and summer programs, year by year.">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
   <header class="site-header">
@@ -51,12 +51,22 @@
         <h2>Records &amp; Achievements</h2>
         <p class="panel-meta">Report cards, competitions, and more</p>
       </div>
+      <nav class="sec-nav" aria-label="Sections on this page">
+        <a class="sec-link sec--reports" href="#sec-reports"><span class="sec-dot" aria-hidden="true"></span>Report Cards</a>
+        <a class="sec-link sec--math" href="#sec-math"><span class="sec-dot" aria-hidden="true"></span>Math</a>
+        <a class="sec-link sec--science" href="#sec-science"><span class="sec-dot" aria-hidden="true"></span>Science Fair</a>
+        <a class="sec-link sec--coding" href="#sec-coding"><span class="sec-dot" aria-hidden="true"></span>Coding</a>
+        <a class="sec-link sec--others" href="#sec-others"><span class="sec-dot" aria-hidden="true"></span>Others</a>
+      </nav>
 
       <!-- Section 1: All Report Cards -->
-      <section class="section-block" aria-labelledby="rec-report-cards">
+      <section class="section-block sec sec--reports" id="sec-reports" aria-labelledby="rec-report-cards">
         <div class="section-title">
-          <span class="section-num">01</span>
-          <h3 id="rec-report-cards">All Report Cards</h3>
+          <span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></span>
+          <div class="sec-heading">
+            <span class="sec-eyebrow">Section 01</span>
+            <h3 id="rec-report-cards">All Report Cards</h3>
+          </div>
           <span class="count">5th – 8th grade</span>
         </div>
         <p class="note private-note"><span aria-hidden="true">🔒</span> Private — report cards open only with your GitHub token.</p>
@@ -90,39 +100,53 @@
       </section>
 
       <!-- Section 2: Math Competitions -->
-      <section class="section-block" aria-labelledby="rec-math">
+      <section class="section-block sec sec--math" id="sec-math" aria-labelledby="rec-math" data-grade-tabs data-empty-label="math competitions">
         <div class="section-title">
-          <span class="section-num">02</span>
-          <h3 id="rec-math">Math Competitions</h3>
-          <span class="count">5</span>
+          <span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5H6l6 7-6 7h12"/></svg></span>
+          <div class="sec-heading">
+            <span class="sec-eyebrow">Section 02</span>
+            <h3 id="rec-math">Math Competitions</h3>
+          </div>
+          <span class="count">7</span>
         </div>
         <div class="award-grid">
-            <button type="button" class="award-card" data-folder="awards" data-file="math-noetic-grade5-2023.png" data-title="Noetic Learning Math Contest" data-download="Noetic-Math-Honor-Roll-Grade-5-2023.png">
+            <button type="button" class="award-card" data-grade="5" data-folder="awards" data-file="5thGrade_math-noetic-2023.png" data-title="Noetic Learning Math Contest" data-download="Noetic-Math-Honor-Roll-Grade-5-2023.png">
               <span class="award-title">Noetic Learning Math Contest</span>
               <span class="award-result">National Honor Roll</span>
               <span class="award-meta">5th grade · Spring 2023</span>
               <span class="rc-action">View certificate →</span>
             </button>
-            <button type="button" class="award-card" data-folder="awards" data-file="math-pi-euler-2023.png" data-title="Pi Math Contest" data-download="Pi-Math-Contest-Euler-2023.png">
+            <button type="button" class="award-card" data-grade="6" data-folder="awards" data-file="6th_Grade_math-pi-euler-2023.png" data-title="Pi Math Contest" data-download="Pi-Math-Contest-Euler-2023.png">
               <span class="award-title">Pi Math Contest</span>
               <span class="award-result">Honor Roll — Superior Performance (Euler 2023)</span>
-              <span class="award-meta">5th grade · 2023</span>
+              <span class="award-meta">6th grade · 2023</span>
               <span class="rc-action">View certificate →</span>
             </button>
-            <button type="button" class="award-card" data-folder="awards" data-file="math-competitions-grade6-2024.pdf" data-title="6th Grade Math Competition Awards" data-download="Math-Competition-Awards-Grade-6-2024.pdf">
-              <span class="award-title">6th Grade Math Competition Awards</span>
-              <span class="award-result">Four certificates</span>
-              <ul class="award-detail"><li>Math Olympiads (MOEMS) — Participation</li><li>Noetic Math Contest — National Honor Roll</li><li>Noetic Math Contest — Mathlete</li><li>YoungWonks California Coding Challenge — Finalist</li></ul>
-              <span class="award-meta">6th grade · 2023–24 · 4 pages</span>
-              <span class="rc-action">View certificates →</span>
+            <button type="button" class="award-card" data-grade="6" data-folder="awards" data-file="6thGrade_MathOlympiad.png" data-title="Math Olympiads (MOEMS)" data-download="Math-Olympiads-Grade-6.png">
+              <span class="award-title">Math Olympiads (MOEMS)</span>
+              <span class="award-result">Certificate of Participation</span>
+              <span class="award-meta">6th grade · 2023–24</span>
+              <span class="rc-action">View certificate →</span>
             </button>
-            <button type="button" class="award-card" data-folder="awards" data-file="math-league-grade6-2024.png" data-title="California Math League" data-download="CA-Math-League-Grade-6-2024.png">
+            <button type="button" class="award-card" data-grade="6" data-folder="awards" data-file="6thGrade_Noetic.png" data-title="Noetic Learning Math Contest" data-download="Noetic-Math-Honor-Roll-Grade-6-2024.png">
+              <span class="award-title">Noetic Learning Math Contest</span>
+              <span class="award-result">National Honor Roll</span>
+              <span class="award-meta">6th grade · Spring 2024</span>
+              <span class="rc-action">View certificate →</span>
+            </button>
+            <button type="button" class="award-card" data-grade="6" data-folder="awards" data-file="6thGrade_Noetic_Spring.png" data-title="Noetic Learning Math Contest" data-download="Noetic-Mathlete-Grade-6-2024.png">
+              <span class="award-title">Noetic Learning Math Contest</span>
+              <span class="award-result">Mathlete Certificate</span>
+              <span class="award-meta">6th grade · Spring 2024</span>
+              <span class="rc-action">View certificate →</span>
+            </button>
+            <button type="button" class="award-card" data-grade="6" data-folder="awards" data-file="6thGrade_math-league-2024.png" data-title="California Math League" data-download="CA-Math-League-Grade-6-2024.png">
               <span class="award-title">California Math League</span>
               <span class="award-result">Certificate of Merit — 3rd place in school</span>
               <span class="award-meta">6th grade · April 2024</span>
               <span class="rc-action">View certificate →</span>
             </button>
-            <button type="button" class="award-card" data-folder="awards" data-file="math-amc8-2026.pdf" data-title="AMC 8" data-download="AMC-8-2026-Score-Report.pdf">
+            <button type="button" class="award-card" data-grade="8" data-folder="awards" data-file="8thGrade_math-amc8-2026.pdf" data-title="AMC 8" data-download="AMC-8-2026-Score-Report.pdf">
               <span class="award-title">AMC 8</span>
               <span class="award-result">Score: 20 / 25</span>
               <span class="award-meta">8th grade · January 2026</span>
@@ -132,42 +156,56 @@
       </section>
 
       <!-- Section 3: Science Fair Competitions -->
-      <section class="section-block" aria-labelledby="rec-science">
+      <section class="section-block sec sec--science" id="sec-science" aria-labelledby="rec-science" data-grade-tabs data-empty-label="science fair competitions">
         <div class="section-title">
-          <span class="section-num">03</span>
-          <h3 id="rec-science">Science Fair Competitions</h3>
+          <span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5.2 9.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9V3"/><path d="M7.4 15h9.2"/></svg></span>
+          <div class="sec-heading">
+            <span class="sec-eyebrow">Section 03</span>
+            <h3 id="rec-science">Science Fair Competitions</h3>
+          </div>
+          <span class="count">0</span>
         </div>
-        <div class="block empty-block">
-          <p class="empty">No science fair competitions added yet.</p>
-        </div>
+        <div class="award-grid"></div>
       </section>
 
       <!-- Section 4: Coding Competitions -->
-      <section class="section-block" aria-labelledby="rec-coding">
+      <section class="section-block sec sec--coding" id="sec-coding" aria-labelledby="rec-coding" data-grade-tabs data-empty-label="coding competitions">
         <div class="section-title">
-          <span class="section-num">04</span>
-          <h3 id="rec-coding">Coding Competitions</h3>
+          <span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+          <div class="sec-heading">
+            <span class="sec-eyebrow">Section 04</span>
+            <h3 id="rec-coding">Coding Competitions</h3>
+          </div>
+          <span class="count">1</span>
         </div>
-        <div class="block empty-block">
-          <p class="empty">No coding competitions added yet.</p>
+        <div class="award-grid">
+            <button type="button" class="award-card" data-grade="6" data-folder="awards" data-file="6thGrade_YoungWonks.png" data-title="YoungWonks California Coding Challenge" data-download="YoungWonks-Coding-Challenge-Finalist-2023.png">
+              <span class="award-title">YoungWonks California Coding Challenge</span>
+              <span class="award-result">Finalist</span>
+              <span class="award-meta">6th grade · August 2023</span>
+              <span class="rc-action">View certificate →</span>
+            </button>
         </div>
       </section>
 
       <!-- Section 5: Others -->
-      <section class="section-block" aria-labelledby="rec-others">
+      <section class="section-block sec sec--others" id="sec-others" aria-labelledby="rec-others" data-grade-tabs data-empty-label="other achievements">
         <div class="section-title">
-          <span class="section-num">05</span>
-          <h3 id="rec-others">Others</h3>
+          <span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.6 13.9-1.6 7.1 5-3 5 3-1.6-7.1"/></svg></span>
+          <div class="sec-heading">
+            <span class="sec-eyebrow">Section 05</span>
+            <h3 id="rec-others">Others</h3>
+          </div>
           <span class="count">2</span>
         </div>
         <div class="award-grid">
-            <button type="button" class="award-card" data-folder="awards" data-file="others-character-counts-2023.jpg" data-title="Character Counts Award" data-download="Character-Counts-Award-2023.jpg">
+            <button type="button" class="award-card" data-grade="5" data-folder="awards" data-file="5thGrade_others-character-counts-2023.jpg" data-title="Character Counts Award" data-download="Character-Counts-Award-2023.jpg">
               <span class="award-title">Character Counts Award</span>
               <span class="award-result">Responsibility</span>
               <span class="award-meta">5th grade · April 2023</span>
               <span class="rc-action">View certificate →</span>
             </button>
-            <button type="button" class="award-card" data-folder="awards" data-file="others-cty-high-honors-2026.png" data-title="Johns Hopkins CTY" data-download="Johns-Hopkins-CTY-High-Honors-2026.png">
+            <button type="button" class="award-card" data-grade="8" data-folder="awards" data-file="8thGrade_CTY_highhonors-2026.png" data-title="Johns Hopkins CTY" data-download="Johns-Hopkins-CTY-High-Honors-2026.png">
               <span class="award-title">Johns Hopkins CTY</span>
               <span class="award-result">High Honors — 2026 testing period</span>
               <span class="award-meta">8th grade · 2026</span>
@@ -747,6 +785,6 @@
     </form>
   </dialog>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>
