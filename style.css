@@ -1084,3 +1084,152 @@ html { scroll-behavior: smooth; }
 @media (max-width: 640px) {
   .panel--records .sec { padding: 1.1rem 1rem 1.2rem; }
 }
+
+/* Elective tag + legend on grade pages */
+.tag--elective { background: var(--summer-soft); color: var(--summer); }
+.legend-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin: 0 0 0 auto;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.legend-key .tag + .tag,
+.legend-key .tag:not(:first-child) { margin-left: 0.6rem; }
+@media (max-width: 640px) {
+  .section-title:has(.legend-key) { flex-wrap: wrap; }
+  .legend-key { margin-left: 0; width: 100%; }
+}
+
+/* =====================================================================
+   Grade pages: same section styling as Records, own muted colours.
+   --grade is overridden too, so dots, numbers and counts follow suit.
+   ===================================================================== */
+.sec--classes    { --records: #1f6b6b; --records-soft: #e1f0ef; --grade: #1f6b6b; --grade-soft: #e1f0ef; }  /* deep teal */
+.sec--activities { --records: #8a5a3c; --records-soft: #f4ebe4; --grade: #8a5a3c; --grade-soft: #f4ebe4; }  /* clay */
+@media (prefers-color-scheme: dark) {
+  .sec--classes    { --records: #7fc8c4; --records-soft: #18302f; --grade: #7fc8c4; --grade-soft: #18302f; }
+  .sec--activities { --records: #d9a582; --records-soft: #33251b; --grade: #d9a582; --grade-soft: #33251b; }
+}
+
+/* Section panel styling now applies on every tab, not just Records */
+.sec {
+  margin-bottom: 1.5rem;
+  padding: 1.4rem 1.5rem 1.5rem;
+  background: color-mix(in srgb, var(--records) 3%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--records) 14%, var(--border));
+  border-radius: 16px;
+  scroll-margin-top: 6.5rem;
+}
+.sec .section-title {
+  gap: 0.85rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--records) 16%, var(--border));
+}
+.sec .section-title h3 { font-size: 1.3rem; line-height: 1.2; }
+.sec .section-title > .count { margin-left: auto; }
+.sec .block, .sec .activity { background: var(--surface); }
+@media (max-width: 640px) { .sec { padding: 1.1rem 1rem 1.2rem; } }
+
+/* AP tag keeps its own violet whatever section it's in */
+.tag--ap { background: #eeebf8; color: #5b4fa8; }
+@media (prefers-color-scheme: dark) { .tag--ap { background: #26223d; color: #a99cf0; } }
+
+/* Completed activity: green check in a circle, top-right of the card */
+.activity { position: relative; }
+.activity.is-done h4 { padding-right: 2rem; }
+.done-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #2f8a4c;
+  color: #fff;
+  box-shadow: 0 0 0 3px #dff1e5;
+}
+.done-badge svg { width: 1rem; height: 1rem; }
+@media (prefers-color-scheme: dark) {
+  .done-badge { background: #4fb873; color: #0f1a13; box-shadow: 0 0 0 3px #1b3022; }
+}
+
+/* Status badges on activity cards: completed (green check) / in progress (amber clock) */
+.status-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+}
+.status-badge svg { width: 1rem; height: 1rem; }
+.progress-badge {
+  background: #2f6fb0;
+  color: #fff;
+  box-shadow: 0 0 0 3px #dde9f6;
+}
+.progress-badge svg { width: 1.05rem; height: 1.05rem; }
+.progress-badge::before {           /* clock face ring */
+  content: "";
+  position: absolute;
+  inset: 0.28rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+@media (prefers-color-scheme: dark) {
+  .progress-badge { background: #6fa8e0; color: #0d1825; box-shadow: 0 0 0 3px #1c2a3b; }
+}
+.activity.is-progress h4 { padding-right: 2rem; }
+
+/* Smaller, inline versions inside the legend */
+.legend-key .status-badge.is-key {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  box-shadow: none;
+}
+.legend-key .status-badge.is-key svg { width: 0.75rem; height: 0.75rem; }
+.legend-key .progress-badge.is-key::before { inset: 0.2rem; border-width: 1.5px; }
+.legend-key .status-badge.is-key:not(:first-child) { margin-left: 0.6rem; }
+.legend-key + .count { margin-left: 0.5rem; }
+
+/* "View transcript" link inside an activity card (opens a private file) */
+.private-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--grade);
+  background: var(--grade-soft);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.private-link svg { width: 0.95rem; height: 0.95rem; }
+.private-link:hover { border-color: var(--grade); }
+.private-link:focus-visible { outline: 2px solid var(--grade); outline-offset: 2px; }
+.private-link[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+.activity > div > .tag + .private-link { display: flex; width: fit-content; }
+
+/* Short detail line + external link on activity cards */
+.activity-detail { margin: 0.55rem 0 0; font-size: 0.9rem; }
+.activity-detail strong { font-variant-numeric: tabular-nums; }
+a.ext-link { text-decoration: none; display: flex; width: fit-content; }
+
+/* Award cards that link to an outside page instead of a private file */
+a.award-card { text-decoration: none; }
+.award-project { font-size: 0.88rem; font-style: italic; line-height: 1.4; margin-top: 0.15rem; }

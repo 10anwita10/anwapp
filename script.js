@@ -502,7 +502,7 @@ const MIME = { pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg
 (function setupReportCards() {
   // Report cards and award certificates both open in the same viewer.
   // data-folder picks the folder in the private repo (default: report-cards).
-  const cards = document.querySelectorAll(".report-card[data-file], .award-card[data-file]");
+  const cards = document.querySelectorAll(".report-card[data-file], .award-card[data-file], .private-link[data-file]");
   if (!cards.length) return;
 
   const viewer = document.getElementById("pdf-viewer");
@@ -518,6 +518,8 @@ const MIME = { pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg
     status.textContent = message;
     status.dataset.kind = kind;
     status.hidden = !message;
+    // The message box lives on the Records tab; on any other tab, show errors as a popup
+    if (kind === "error" && status.closest("[hidden]")) alert(message);
   }
 
   async function fetchFile(path, token) {
