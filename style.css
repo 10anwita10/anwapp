@@ -578,12 +578,13 @@ input.cell-input { font-weight: 600; }
 
 /* Program list: full table on wide screens (fits without sideways scrolling) */
 .apps--programs { table-layout: fixed; }
-.apps--programs th:nth-child(1) { width: 22%; }
-.apps--programs th:nth-child(2) { width: 10%; }
+.apps--programs th.status-col { width: 2.75rem; }
+.apps--programs th:nth-child(2) { width: 21%; }
 .apps--programs th:nth-child(3) { width: 10%; }
-.apps--programs th:nth-child(4) { width: 22%; }
-.apps--programs th:nth-child(5) { width: 13%; }
-.apps--programs th:nth-child(6) { width: 23%; }
+.apps--programs th:nth-child(4) { width: 10%; }
+.apps--programs th:nth-child(5) { width: 22%; }
+.apps--programs th:nth-child(6) { width: 13%; }
+.apps--programs th:nth-child(7) { width: 22%; }
 .apps--programs td { vertical-align: top; overflow-wrap: anywhere; }
 .apps--programs tbody tr:hover { background: var(--summer-soft); }
 .apps--programs tr[hidden] { display: none !important; }
@@ -617,14 +618,14 @@ input.cell-input { font-weight: 600; }
     min-width: 0 !important;
     white-space: normal !important;
   }
-  .apps--programs td:first-child { padding-bottom: 0.5rem; }
-  .apps--programs td:not(:first-child) {
+  .apps--programs td[data-label="Program"] { padding-bottom: 0.5rem; }
+  .apps--programs td:not([data-label="Program"]) {
     display: grid;
     grid-template-columns: 7.5rem 1fr;
     gap: 0.5rem;
     font-size: 0.92rem;
   }
-  .apps--programs td:not(:first-child)::before {
+  .apps--programs td:not([data-label="Program"])::before {
     content: attr(data-label);
     font-size: 0.75rem;
     font-weight: 600;
@@ -1233,3 +1234,43 @@ a.ext-link { text-decoration: none; display: flex; width: fit-content; }
 /* Award cards that link to an outside page instead of a private file */
 a.award-card { text-decoration: none; }
 .award-project { font-size: 0.88rem; font-style: italic; line-height: 1.4; margin-top: 0.15rem; }
+
+/* ---------- Status column in the 2027 programs table ---------- */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.apps--programs td.status-cell { text-align: center; padding-left: 0.4rem; padding-right: 0.2rem; }
+.status-badge.is-inline {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: 1.35rem;
+  height: 1.35rem;
+  box-shadow: none;
+  vertical-align: middle;
+}
+.status-badge.is-inline svg { width: 0.85rem; height: 0.85rem; }
+.progress-badge.is-inline::before { inset: 0.22rem; border-width: 1.5px; }
+.status-select { padding: 0.3rem 0.2rem; font-size: 0.8rem; }
+.block-head .legend-key { margin-left: auto; margin-right: 0.75rem; }
+.block-head .legend-key .status-badge.is-key:not(:first-child) { margin-left: 0.6rem; }
+.is-editing .apps--programs th.status-col { width: 7.5rem; }
+
+@media (max-width: 1000px) {
+  /* Phone/tablet cards: status badge sits in the card's top-right corner */
+  .apps--programs tbody tr:not(.editing-row):not(.empty-row) { position: relative; }
+  .apps--programs tr:not(.editing-row) td.status-cell {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.8rem;
+    padding: 0;
+  }
+  .apps--programs tr:not(.editing-row) td.status-cell::before { content: none; }
+  .apps--programs tr:not(.editing-row) td.status-cell + td { padding-right: 2rem; }
+}
+@media (max-width: 1000px) {
+  /* "No programs match" / "Loading…" rows: plain full-width text in card view */
+  .apps--programs .empty-row td { display: block; }
+  .apps--programs .empty-row td::before { content: none; }
+}

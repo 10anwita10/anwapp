@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Journey</title>
   <meta name="description" content="My middle and high school journey: classes, activities, and summer programs, year by year.">
-  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
   <header class="site-header">
@@ -415,6 +415,10 @@
         <div class="block block--wide programs" data-source="data/summer-2027.json">
           <div class="block-head">
             <h3>Programs <span class="count" data-count></span></h3>
+            <p class="legend-key" aria-label="Legend">
+              <span class="status-badge progress-badge is-key" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/></svg></span> In progress
+              <span class="status-badge done-badge is-key" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 12.5 3.5 3.5 7.5-8"/></svg></span> Completed
+            </p>
             <div class="head-actions">
               <button type="button" class="btn btn--icon" data-action="add" aria-label="Add a new program" title="Add a new program">+</button>
               <button type="button" class="btn" data-action="edit">Edit</button>
@@ -480,10 +484,10 @@
           <div class="table-wrap">
             <table class="apps apps--programs">
               <thead>
-                <tr><th>Program</th><th>Apps open</th><th>Apps close</th><th>Program dates</th><th>Cost</th><th>Location</th></tr>
+                <tr><th class="status-col"><span class="visually-hidden">Status</span></th><th>Program</th><th>Apps open</th><th>Apps close</th><th>Program dates</th><th>Cost</th><th>Location</th></tr>
               </thead>
               <tbody>
-                <tr class="empty-row"><td colspan="6">Loading programs…</td></tr>
+                <tr class="empty-row"><td colspan="7">Loading programs…</td></tr>
               </tbody>
             </table>
           </div>
@@ -853,6 +857,6 @@
     </form>
   </dialog>
 
-  <script src="script.js?v=26"></script>
+  <script src="script.js?v=27"></script>
 </body>
 </html>

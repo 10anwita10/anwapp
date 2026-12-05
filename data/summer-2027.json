@@ -1,5 +1,6 @@
 [
   {
+    "status": "",
     "name": "PROMYS",
     "desc": "Exceptional mathematics program; highest selection prestige",
     "appsOpen": "January 2027",
@@ -9,6 +10,7 @@
     "location": "Boston University"
   },
   {
+    "status": "",
     "name": "COSMOS",
     "desc": "Strong selective STEM program; California eligible",
     "appsOpen": "Jan 6, 2027",
@@ -18,6 +20,7 @@
     "location": "UC Davis, Irvine, UCLA, Merced, San Diego, Santa Cruz — Residential"
   },
   {
+    "status": "",
     "name": "ASSIP",
     "desc": "Potential for original mentored research",
     "appsOpen": "Dec 7, 2026",
@@ -27,6 +30,7 @@
     "location": "George Mason University, Virginia — In-person, hybrid or virtual"
   },
   {
+    "status": "",
     "name": "Stanford AIMI Research",
     "desc": "Directly aligned with computational biology and health AI",
     "appsOpen": "Nov 10, 2026",
@@ -36,6 +40,7 @@
     "location": "Virtual — Stanford University"
   },
   {
+    "status": "",
     "name": "UT Austin HSRA",
     "desc": "Hands-on research opportunity if fully eligible",
     "appsOpen": "Mid Jan",
@@ -45,6 +50,7 @@
     "location": "University of Texas, Austin, TX — In-person, nonresidential"
   },
   {
+    "status": "",
     "name": "Stanford CARE Explorers",
     "desc": "AI and precision health with accessible grade eligibility",
     "appsOpen": "Nov 3, 2026",
@@ -54,6 +60,7 @@
     "location": "Stanford, CA — In-person or virtual"
   },
   {
+    "status": "",
     "name": "Stanford Pre-Collegiate",
     "desc": "Academic depth through AI, biotechnology, or advanced science",
     "appsOpen": "Early December",
@@ -63,6 +70,7 @@
     "location": "Virtual — Stanford University"
   },
   {
+    "status": "in-progress",
     "name": "Stanford SASI",
     "desc": "Clinical medicine experience",
     "appsOpen": "September 1",
@@ -72,6 +80,7 @@
     "location": "Stanford, CA — In-person or virtual"
   },
   {
+    "status": "",
     "name": "Stanford Clinical Anatomy",
     "desc": "Anatomy and biomedical exposure",
     "appsOpen": "Jan 4",
@@ -81,6 +90,7 @@
     "location": "Stanford, CA — In-person, nonresidential"
   },
   {
+    "status": "",
     "name": "Stanford EXPLORE",
     "desc": "Broad biological research lectures",
     "appsOpen": "March 1",
@@ -90,6 +100,7 @@
     "location": "Stanford, CA — In-person or virtual"
   },
   {
+    "status": "",
     "name": "Stanford AIMI Bootcamp",
     "desc": "Introductory alternative to the research internship",
     "appsOpen": "November 10",
@@ -99,6 +110,7 @@
     "location": "Virtual — Stanford University"
   },
   {
+    "status": "",
     "name": "Stanford AI4ALL",
     "desc": "",
     "appsOpen": "Mid December",

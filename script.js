@@ -97,7 +97,22 @@ const COLUMNS = [
   { key: "cost", label: "Cost" },
   { key: "location", label: "Location" },
 ];
-const EMPTY_PROGRAM = { name: "", desc: "", appsOpen: "", appsClose: "", dates: "", cost: "", location: "" };
+const EMPTY_PROGRAM = { status: "", name: "", desc: "", appsOpen: "", appsClose: "", dates: "", cost: "", location: "" };
+
+// Status column: same badges as the 9th grade activity cards
+const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 12.5 3.5 3.5 7.5-8"/></svg>';
+const CLOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/></svg>';
+const STATUSES = {
+  "in-progress": { label: "In progress", className: "progress-badge", svg: CLOCK_SVG },
+  completed: { label: "Completed", className: "done-badge", svg: CHECK_SVG },
+};
+function statusBadge(status) {
+  const st = STATUSES[status];
+  if (!st) return document.createTextNode("");
+  const badge = el("span", { className: `status-badge is-inline ${st.className}`, title: st.label, ariaLabel: st.label });
+  badge.innerHTML = st.svg; // fixed icon markup from above, never from the data
+  return badge;
+}
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -252,6 +267,7 @@ function setupPrograms(block) {
       if (p.desc) programCell.append(el("span", { className: "desc", textContent: p.desc }));
       rows.push(
         el("tr", {}, [
+          el("td", { className: "status-cell", dataset: { label: "Status" } }, [statusBadge(p.status)]),
           programCell,
           ...COLUMNS.map((c) => el("td", { textContent: p[c.key] || "", dataset: { label: c.label } })),
         ])
@@ -260,7 +276,7 @@ function setupPrograms(block) {
 
     if (rows.length === 0) {
       const msg = programs.length ? "No programs match these filters." : "No programs yet.";
-      rows.push(el("tr", { className: "empty-row" }, [el("td", { colSpan: 6, textContent: msg })]));
+      rows.push(el("tr", { className: "empty-row" }, [el("td", { colSpan: 7, textContent: msg })]));
     }
     tbody.replaceChildren(...rows);
 
@@ -294,7 +310,15 @@ function setupPrograms(block) {
     const rows = draft.map((p, i) => {
       const remove = el("button", { type: "button", className: "row-remove", textContent: "Remove" });
       remove.dataset.remove = i;
+      const status = el("select", { className: "cell-input status-select", ariaLabel: `Status, row ${i + 1}` }, [
+        el("option", { value: "", textContent: "—" }),
+        ...Object.entries(STATUSES).map(([value, st]) => el("option", { value, textContent: st.label })),
+      ]);
+      status.value = p.status || "";
+      status.dataset.index = i;
+      status.dataset.key = "status";
       return el("tr", { className: "editing-row" }, [
+        el("td", { className: "status-cell", dataset: { label: "Status" } }, [status]),
         el("td", { dataset: { label: "Program" } }, [
           field(i, "name", "Program name", false),
           field(i, "desc", "Short description"),
@@ -306,7 +330,7 @@ function setupPrograms(block) {
     // Last row: a full-width "+" button for adding another program
     const addBtn = el("button", { type: "button", className: "add-row-btn", textContent: "+ Add program" });
     addBtn.dataset.action = "add";
-    rows.push(el("tr", { className: "add-row" }, [el("td", { colSpan: 6 }, [addBtn])]));
+    rows.push(el("tr", { className: "add-row" }, [el("td", { colSpan: 7 }, [addBtn])]));
     tbody.replaceChildren(...rows);
     tbody.querySelectorAll("textarea").forEach(autoGrow);
     countBadge.textContent = draft.length;
@@ -480,7 +504,7 @@ function setupPrograms(block) {
     })
     .catch(() => {
       tbody.replaceChildren(
-        el("tr", { className: "empty-row" }, [el("td", { colSpan: 6, textContent: "Couldn't load programs. Please refresh the page." })])
+        el("tr", { className: "empty-row" }, [el("td", { colSpan: 7, textContent: "Couldn't load programs. Please refresh the page." })])
       );
     });
 }
