@@ -84,7 +84,7 @@
     "appsClose": "Jan 4",
     "dates": "Foundations: June 21 – July 2; Clinical Skills: July 12–16; Virtual: July 26 – August 6",
     "cost": "Paid (amount TBD)",
-    "url": "",
+    "url": "https://stanfordaimlab.slideroom.com/#/dashboard/index/",
     "location": "Stanford, CA — In-person or virtual"
   },
   {
@@ -130,5 +130,16 @@
     "cost": "Paid (amount TBD)",
     "url": "",
     "location": "Stanford, CA — Residential or virtual"
+  },
+  {
+    "status": "",
+    "name": "Stanford Online High",
+    "desc": "",
+    "appsOpen": "December",
+    "appsClose": "Jan 7th",
+    "dates": "Fall School",
+    "cost": "Paid (amount TBD)",
+    "url": "https://onlineadmission.stanford.edu/apply/",
+    "location": "Virtual"
   }
 ]
