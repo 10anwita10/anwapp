@@ -1285,3 +1285,7 @@ a.award-card { text-decoration: none; }
   overflow-wrap: anywhere;
 }
 .url-link:hover { text-decoration: underline; }
+
+/* Two link buttons side by side on one activity card */
+.link-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.65rem; }
+.link-row .private-link { margin-top: 0; }
