@@ -22,7 +22,7 @@
     "location": "George Mason University, Virginia — In-person, hybrid or virtual"
   },
   {
-    "status": "",
+    "status": "in-progress",
     "name": "Stanford AIMI Research",
     "desc": "Directly aligned with computational biology and health AI",
     "appsOpen": "Nov 10, 2026",
@@ -55,7 +55,7 @@
     "location": "Stanford, CA — In-person or virtual"
   },
   {
-    "status": "",
+    "status": "in-progress",
     "name": "Stanford Pre-Collegiate",
     "desc": "Academic depth through AI, biotechnology, or advanced science",
     "appsOpen": "Early December",
@@ -99,7 +99,7 @@
     "location": "Stanford, CA — In-person or virtual"
   },
   {
-    "status": "",
+    "status": "in-progress",
     "name": "Stanford AIMI Bootcamp",
     "desc": "Introductory alternative to the research internship",
     "appsOpen": "November 10",
@@ -121,7 +121,7 @@
     "location": "Stanford, CA — Residential or virtual"
   },
   {
-    "status": "",
+    "status": "in-progress",
     "name": "Stanford Online High",
     "desc": "",
     "appsOpen": "December",
